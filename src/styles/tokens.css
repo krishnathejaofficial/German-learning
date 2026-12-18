@@ -1,0 +1,140 @@
+/*
+ * Avinya Astra German design tokens.
+ * Raw palette lives in @theme (becomes Tailwind utilities such as bg-royal-600).
+ * Semantic tokens (--bg, --text, --primary ...) switch per theme and are what components use.
+ * scripts/check-contrast.ts parses this file: keep one declaration per line.
+ */
+
+@theme {
+  /* Logo samples (Pillow, scripts/process-logo.py) */
+  --color-logo-teal: #04c4cb;
+  --color-logo-yellow: #febf04;
+  --color-logo-flame: #fe3e01;
+  --color-logo-blue: #004893;
+  --color-brand-ink: #024143;
+  --color-brand-navy: #041f5d;
+
+  /* Royal palette */
+  --color-royal-900: #071634;
+  --color-royal-800: #0b2557;
+  --color-royal-700: #12336e;
+  --color-royal-600: #014895;
+  --color-royal-200: #c9d8ef;
+  --color-royal-100: #e6eef9;
+  --color-gold-500: #d9a520;
+  --color-gold-400: #fdbd03;
+  --color-gold-100: #fff4d1;
+  --color-teal-500: #04c3ca;
+  --color-teal-700: #07737a;
+  --color-teal-300: #5fdde2;
+  --color-flame-500: #fe3e01;
+  --color-flame-700: #c22e00;
+  --color-flame-300: #ff9a78;
+  --color-ivory-50: #fbf8f0;
+  --color-parchment-100: #f4eedf;
+  --color-ink-900: #0f1b3d;
+  --color-ink-600: #44506f;
+  --color-mist-300: #b9c4dd;
+
+  /* Reserved for noun gender (later lessons, not used in Lesson 1) */
+  --color-gender-der: #1f5fbf;
+  --color-gender-die: #c0392b;
+  --color-gender-das: #1e8449;
+
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* ---- Light theme (ivory + navy + gold) ---- */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: var(--color-ivory-50);
+  --surface: #ffffff;
+  --surface-2: var(--color-parchment-100);
+  --surface-tint: var(--color-royal-100);
+  --text: var(--color-ink-900);
+  --text-muted: var(--color-ink-600);
+  --heading: var(--color-royal-800);
+  --primary: var(--color-royal-600);
+  --primary-hover: var(--color-royal-700);
+  --on-primary: #ffffff;
+  --primary-soft: var(--color-royal-100);
+  --on-primary-soft: var(--color-royal-800);
+  --accent: var(--color-gold-500);
+  --accent-soft: var(--color-gold-100);
+  --on-accent-soft: var(--color-ink-900);
+  --border: #e3dccb;
+  --border-strong: #8a7e60;
+  --success: var(--color-teal-700);
+  --success-soft: #e0f6f6;
+  --danger: var(--color-flame-700);
+  --danger-soft: #ffe9e1;
+  --focus: var(--color-royal-600);
+  --pronoun: var(--color-royal-600);
+  --question: var(--color-teal-700);
+  --ending: var(--color-flame-700);
+  --header-bg: rgb(251 248 240 / 0.86);
+  --shadow: 0 1px 2px rgb(15 27 61 / 0.06), 0 8px 24px rgb(15 27 61 / 0.08);
+}
+
+/* ---- Dark theme (midnight + ivory text + gold) ---- */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: var(--color-royal-900);
+  --surface: var(--color-royal-800);
+  --surface-2: #0e2b62;
+  --surface-tint: #112f69;
+  --text: var(--color-ivory-50);
+  --text-muted: var(--color-mist-300);
+  --heading: var(--color-ivory-50);
+  --primary: var(--color-gold-400);
+  --primary-hover: #ffcd3c;
+  --on-primary: var(--color-royal-900);
+  --primary-soft: #183a78;
+  --on-primary-soft: var(--color-ivory-50);
+  --accent: var(--color-gold-400);
+  --accent-soft: #2a3a55;
+  --on-accent-soft: var(--color-ivory-50);
+  --border: #23407a;
+  --border-strong: #6f84b3;
+  --success: var(--color-teal-300);
+  --success-soft: #0c3a4a;
+  --danger: var(--color-flame-300);
+  --danger-soft: #3d1f2a;
+  --focus: var(--color-gold-400);
+  --pronoun: #8fb4ff;
+  --question: var(--color-teal-300);
+  --ending: var(--color-gold-400);
+  --header-bg: rgb(7 22 52 / 0.86);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px rgb(0 0 0 / 0.35);
+}
+
+/* Semantic tokens exposed as Tailwind colours: bg-surface, text-muted, border-line ... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-tint: var(--surface-tint);
+  --color-fg: var(--text);
+  --color-muted: var(--text-muted);
+  --color-heading: var(--heading);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary-soft: var(--on-primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent-soft: var(--on-accent-soft);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-focus: var(--focus);
+  --color-pronoun: var(--pronoun);
+  --color-question: var(--question);
+  --color-ending: var(--ending);
+}

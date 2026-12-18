@@ -1,0 +1,2373 @@
+{
+  "generated": "2026-12-18T14:24:50.071Z",
+  "count": 263,
+  "items": [
+    {
+      "file": "/audio/de/f7e624e99c9b.mp3",
+      "lang": "de",
+      "text": "-en",
+      "speak": "en",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/bfa71b15e548.mp3",
+      "lang": "de",
+      "text": "a",
+      "speak": "A",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/bfd570ccdd80.mp3",
+      "lang": "de",
+      "text": "ä",
+      "speak": "ä",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/35b032974bc3.mp3",
+      "lang": "de",
+      "text": "ä",
+      "speak": "Ä",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/93abec9de7bf.mp3",
+      "lang": "de",
+      "text": "acht",
+      "speak": "acht",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/b2805f6bd036.mp3",
+      "lang": "de",
+      "text": "achtzehn",
+      "speak": "achtzehn",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/47ce71b3f3e2.mp3",
+      "lang": "de",
+      "text": "Arabisch",
+      "speak": "Arabisch",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/eb84a7de97e6.mp3",
+      "lang": "de",
+      "text": "Auf Wiedersehen!",
+      "speak": "Auf Wiedersehen!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/c42f6eed6c72.mp3",
+      "lang": "de",
+      "text": "aus der",
+      "speak": "aus der",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/3b7cb55fc576.mp3",
+      "lang": "de",
+      "text": "be",
+      "speak": "Be",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/097ff9931cb3.mp3",
+      "lang": "de",
+      "text": "Bis bald, Lisa!",
+      "speak": "Bis bald, Lisa!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/78111b10dad7.mp3",
+      "lang": "de",
+      "text": "Bis bald!",
+      "speak": "Bis bald!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/65b782fe5a22.mp3",
+      "lang": "de",
+      "text": "Bis morgen!",
+      "speak": "Bis morgen!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/fb6c94455cc4.mp3",
+      "lang": "de",
+      "text": "Bis später, Tom!",
+      "speak": "Bis später, Tom!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/de3b3bdc12be.mp3",
+      "lang": "de",
+      "text": "Bis später!",
+      "speak": "Bis später!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/8d28aea22154.mp3",
+      "lang": "de",
+      "text": "Bitte!",
+      "speak": "Bitte!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/418c8ac180a8.mp3",
+      "lang": "de",
+      "text": "Danke für Ihre Hilfe.",
+      "speak": "Danke für Ihre Hilfe.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/e40d0e7ee91e.mp3",
+      "lang": "de",
+      "text": "Danke!",
+      "speak": "Danke!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/95d02d62abf1.mp3",
+      "lang": "de",
+      "text": "Das ist falsch.",
+      "speak": "Das ist falsch.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/f26b1e4dcb0e.mp3",
+      "lang": "de",
+      "text": "Das ist richtig.",
+      "speak": "Das ist richtig.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/4f3db6f5548d.mp3",
+      "lang": "de",
+      "text": "de",
+      "speak": "De",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/7fe8617a593f.mp3",
+      "lang": "de",
+      "text": "Deutsch",
+      "speak": "Deutsch",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/e6dfcddc7252.mp3",
+      "lang": "de",
+      "text": "Deutschland",
+      "speak": "Deutschland",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/ec9e714ee086.mp3",
+      "lang": "de",
+      "text": "die Schweiz",
+      "speak": "die Schweiz",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/61a1b71fb8c0.mp3",
+      "lang": "de",
+      "text": "die Sprache, -n",
+      "speak": "die Sprache, die Sprachen",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/5374c9d92fa3.mp3",
+      "lang": "de",
+      "text": "die Türkei",
+      "speak": "die Türkei",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/f31347b29bc8.mp3",
+      "lang": "de",
+      "text": "drei",
+      "speak": "drei",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/db05b0f1df52.mp3",
+      "lang": "de",
+      "text": "dreizehn",
+      "speak": "dreizehn",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/c103dded6364.mp3",
+      "lang": "de",
+      "text": "e",
+      "speak": "E",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/21c5aa0a299e.mp3",
+      "lang": "de",
+      "text": "eff",
+      "speak": "Eff",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/880b64dd75b7.mp3",
+      "lang": "de",
+      "text": "Eine Tasse Tee, bitte.",
+      "speak": "Eine Tasse Tee, bitte.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/0ae455a9529d.mp3",
+      "lang": "de",
+      "text": "eins",
+      "speak": "eins",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/c5cafb12ffdc.mp3",
+      "lang": "de",
+      "text": "elf",
+      "speak": "elf",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/0d4480c365bf.mp3",
+      "lang": "de",
+      "text": "ell",
+      "speak": "Ell",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/231ef72c0ae8.mp3",
+      "lang": "de",
+      "text": "emm",
+      "speak": "Emm",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/d02cc2c19924.mp3",
+      "lang": "de",
+      "text": "England",
+      "speak": "England",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/93e68759b0ab.mp3",
+      "lang": "de",
+      "text": "Englisch",
+      "speak": "Englisch",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/68bb18445dae.mp3",
+      "lang": "de",
+      "text": "enn",
+      "speak": "Enn",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/93e66d3b7383.mp3",
+      "lang": "de",
+      "text": "Entschuldigung, ich verstehe nicht.",
+      "speak": "Entschuldigung, ich verstehe nicht.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/369b84de7912.mp3",
+      "lang": "de",
+      "text": "Entschuldigung, wie heißen Sie?",
+      "speak": "Entschuldigung, wie heißen Sie?",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/94290d0c75f3.mp3",
+      "lang": "de",
+      "text": "Entschuldigung!",
+      "speak": "Entschuldigung!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/ca3b18a42b8d.mp3",
+      "lang": "de",
+      "text": "Er kommt aus der Schweiz.",
+      "speak": "Er kommt aus der Schweiz.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/ff3a23007043.mp3",
+      "lang": "de",
+      "text": "Er kommt aus England.",
+      "speak": "Er kommt aus England.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/35842d558c1f.mp3",
+      "lang": "de",
+      "text": "Er spricht Arabisch.",
+      "speak": "Er spricht Arabisch.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/0b955d7b347a.mp3",
+      "lang": "de",
+      "text": "Er spricht Telugu.",
+      "speak": "Er spricht Telugu.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/cae30d540b8d.mp3",
+      "lang": "de",
+      "text": "err",
+      "speak": "Err",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/c92d31c8a305.mp3",
+      "lang": "de",
+      "text": "Es tut mir leid.",
+      "speak": "Es tut mir leid.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/c9b86b20b7c7.mp3",
+      "lang": "de",
+      "text": "ess",
+      "speak": "Ess",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/d1b8a8ac56fe.mp3",
+      "lang": "de",
+      "text": "Eszett",
+      "speak": "Eszett",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/7cb3bcebc8a1.mp3",
+      "lang": "de",
+      "text": "falsch",
+      "speak": "falsch",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/9dc17ffd88fe.mp3",
+      "lang": "de",
+      "text": "fau",
+      "speak": "Vau",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/35c6bee73f1b.mp3",
+      "lang": "de",
+      "text": "Frankreich",
+      "speak": "Frankreich",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/abd3084a39da.mp3",
+      "lang": "de",
+      "text": "Französisch",
+      "speak": "Französisch",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/c737d78bcfff.mp3",
+      "lang": "de",
+      "text": "Frau",
+      "speak": "Frau",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/16b2bdfc4bfe.mp3",
+      "lang": "de",
+      "text": "Freut mich! – Mich auch!",
+      "speak": "Freut mich! Mich auch!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/16655968e212.mp3",
+      "lang": "de",
+      "text": "Freut mich.",
+      "speak": "Freut mich.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/d54f2ad2d80c.mp3",
+      "lang": "de",
+      "text": "fünf",
+      "speak": "fünf",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/9e7ecf27e209.mp3",
+      "lang": "de",
+      "text": "fünfzehn",
+      "speak": "fünfzehn",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/0f9de11a0098.mp3",
+      "lang": "de",
+      "text": "ge",
+      "speak": "Ge",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/c1c4fd4da092.mp3",
+      "lang": "de",
+      "text": "Grüß dich!",
+      "speak": "Grüß dich!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/41309b32fb71.mp3",
+      "lang": "de",
+      "text": "Grüß Gott!",
+      "speak": "Grüß Gott!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/b23058eef1b8.mp3",
+      "lang": "de",
+      "text": "Gute Nacht!",
+      "speak": "Gute Nacht!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/3954c2924910.mp3",
+      "lang": "de",
+      "text": "Guten Abend!",
+      "speak": "Guten Abend!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/4fa226660907.mp3",
+      "lang": "de",
+      "text": "Guten Morgen, Herr Müller!",
+      "speak": "Guten Morgen, Herr Müller!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/0f9f23df21f7.mp3",
+      "lang": "de",
+      "text": "Guten Morgen!",
+      "speak": "Guten Morgen!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/0ed23f4014b1.mp3",
+      "lang": "de",
+      "text": "Guten Tag!",
+      "speak": "Guten Tag!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/136ba440dd65.mp3",
+      "lang": "de",
+      "text": "ha",
+      "speak": "Ha",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/3481705b2fa6.mp3",
+      "lang": "de",
+      "text": "Hallo, Anna!",
+      "speak": "Hallo, Anna!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/05710146a383.mp3",
+      "lang": "de",
+      "text": "Hallo!",
+      "speak": "Hallo!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/b4fe4bae2b1b.mp3",
+      "lang": "de",
+      "text": "heißen",
+      "speak": "heißen",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/1203cdabb74f.mp3",
+      "lang": "de",
+      "text": "Herr",
+      "speak": "Herr",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/bcfe645cf43d.mp3",
+      "lang": "de",
+      "text": "Herzlich willkommen!",
+      "speak": "Herzlich willkommen!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/eb2b5cc90081.mp3",
+      "lang": "de",
+      "text": "Hindi",
+      "speak": "Hindi",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/a35adb2850b3.mp3",
+      "lang": "de",
+      "text": "i",
+      "speak": "I",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/9c39a6de2ef4.mp3",
+      "lang": "de",
+      "text": "Ich bin Maria.",
+      "speak": "Ich bin Maria.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/710cce030954.mp3",
+      "lang": "de",
+      "text": "Ich heiße …",
+      "speak": "Ich heiße",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/a4a6096d1337.mp3",
+      "lang": "de",
+      "text": "Ich heiße Anu.",
+      "speak": "Ich heiße Anu.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/8756d9492822.mp3",
+      "lang": "de",
+      "text": "Ich heiße Meier.",
+      "speak": "Ich heiße Meier.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/786b14d04d6c.mp3",
+      "lang": "de",
+      "text": "Ich heiße Ravi.",
+      "speak": "Ich heiße Ravi.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/9cd26282cacd.mp3",
+      "lang": "de",
+      "text": "Ich komme aus …",
+      "speak": "Ich komme aus",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/7dd534365a07.mp3",
+      "lang": "de",
+      "text": "Ich komme aus der Türkei.",
+      "speak": "Ich komme aus der Türkei.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/acfa58e65822.mp3",
+      "lang": "de",
+      "text": "Ich komme aus Deutschland.",
+      "speak": "Ich komme aus Deutschland.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/3224a84e872e.mp3",
+      "lang": "de",
+      "text": "Ich komme aus Indien.",
+      "speak": "Ich komme aus Indien.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/4b7d5ce4b177.mp3",
+      "lang": "de",
+      "text": "Ich komme aus Spanien.",
+      "speak": "Ich komme aus Spanien.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/592162f2cc4f.mp3",
+      "lang": "de",
+      "text": "Ich lerne Italienisch.",
+      "speak": "Ich lerne Italienisch.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/4278cd8942d8.mp3",
+      "lang": "de",
+      "text": "Ich spreche",
+      "speak": "Ich spreche",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/57bb732faf92.mp3",
+      "lang": "de",
+      "text": "Ich spreche Deutsch.",
+      "speak": "Ich spreche Deutsch.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/355cd0e99772.mp3",
+      "lang": "de",
+      "text": "Ich spreche ein bisschen Deutsch.",
+      "speak": "Ich spreche ein bisschen Deutsch.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/f0cf529e9d87.mp3",
+      "lang": "de",
+      "text": "Ich spreche Hindi und Englisch.",
+      "speak": "Ich spreche Hindi und Englisch.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/b548f0c3eb86.mp3",
+      "lang": "de",
+      "text": "Ich verstehe nicht.",
+      "speak": "Ich verstehe nicht.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/2152813b3cbe.mp3",
+      "lang": "de",
+      "text": "Ich verstehe.",
+      "speak": "Ich verstehe.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/85b4c9828377.mp3",
+      "lang": "de",
+      "text": "iks",
+      "speak": "Ix",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/7796561be2eb.mp3",
+      "lang": "de",
+      "text": "Indien",
+      "speak": "Indien",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/3a8c4466d50d.mp3",
+      "lang": "de",
+      "text": "Italien",
+      "speak": "Italien",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/13a222dfc29c.mp3",
+      "lang": "de",
+      "text": "Italienisch",
+      "speak": "Italienisch",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/2b2784fb2f96.mp3",
+      "lang": "de",
+      "text": "Ja, ich verstehe.",
+      "speak": "Ja, ich verstehe.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/1671c3da709a.mp3",
+      "lang": "de",
+      "text": "Ja, natürlich.",
+      "speak": "Ja, natürlich.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/03f3b1fbbc59.mp3",
+      "lang": "de",
+      "text": "ka",
+      "speak": "Ka",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/52a78f267c50.mp3",
+      "lang": "de",
+      "text": "kommen",
+      "speak": "kommen",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/6de8ff40b248.mp3",
+      "lang": "de",
+      "text": "Können Sie das buchstabieren?",
+      "speak": "Können Sie das buchstabieren?",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/b804adbefbdf.mp3",
+      "lang": "de",
+      "text": "ku",
+      "speak": "Ku",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/a6ff92550a5f.mp3",
+      "lang": "de",
+      "text": "Langsam, bitte.",
+      "speak": "Langsam, bitte.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/8401b70a45a1.mp3",
+      "lang": "de",
+      "text": "Lektion 1",
+      "speak": "Lektion 1",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/d9a9f75a9bf9.mp3",
+      "lang": "de",
+      "text": "Mein Name ist …",
+      "speak": "Mein Name ist",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/abf9cea36f77.mp3",
+      "lang": "de",
+      "text": "Mein Name ist Kumar.",
+      "speak": "Mein Name ist Kumar.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/f057f619ca1e.mp3",
+      "lang": "de",
+      "text": "Mein Name ist Meier.",
+      "speak": "Mein Name ist Meier.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/64a81507a49c.mp3",
+      "lang": "de",
+      "text": "Mein Name ist Rahul.",
+      "speak": "Mein Name ist Rahul.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/51ab6e8be60b.mp3",
+      "lang": "de",
+      "text": "neun",
+      "speak": "neun",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/fb48c2915bc3.mp3",
+      "lang": "de",
+      "text": "neunzehn",
+      "speak": "neunzehn",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/e76a4a17d7e0.mp3",
+      "lang": "de",
+      "text": "Noch einmal, bitte.",
+      "speak": "Noch einmal, bitte.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/dca03ea7de27.mp3",
+      "lang": "de",
+      "text": "null",
+      "speak": "null",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/83f1cf983a17.mp3",
+      "lang": "de",
+      "text": "o",
+      "speak": "O",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/e5b30ac324a0.mp3",
+      "lang": "de",
+      "text": "ö",
+      "speak": "ö",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/2d25e370ea1a.mp3",
+      "lang": "de",
+      "text": "ö",
+      "speak": "Ö",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/db581426750a.mp3",
+      "lang": "de",
+      "text": "Österreich",
+      "speak": "Österreich",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/57a91f63dbe7.mp3",
+      "lang": "de",
+      "text": "pe",
+      "speak": "Pe",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/fba956f29e18.mp3",
+      "lang": "de",
+      "text": "Polen",
+      "speak": "Polen",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/1375df7eef7d.mp3",
+      "lang": "de",
+      "text": "richtig",
+      "speak": "richtig",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/f2e45dbb972a.mp3",
+      "lang": "de",
+      "text": "sech",
+      "speak": "sech",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/c52ab14a6181.mp3",
+      "lang": "de",
+      "text": "sechs",
+      "speak": "sechs",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/6c9b835e37b1.mp3",
+      "lang": "de",
+      "text": "sechzehn",
+      "speak": "sechzehn",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/f5efbe68c128.mp3",
+      "lang": "de",
+      "text": "Sehr angenehm.",
+      "speak": "Sehr angenehm.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/95499671aeb8.mp3",
+      "lang": "de",
+      "text": "sein",
+      "speak": "sein",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/6bf269841c34.mp3",
+      "lang": "de",
+      "text": "Sie kommen aus Polen.",
+      "speak": "Sie kommen aus Polen.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/37e7e53f08af.mp3",
+      "lang": "de",
+      "text": "Sie kommt aus Frankreich.",
+      "speak": "Sie kommt aus Frankreich.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/d3686b08fe9e.mp3",
+      "lang": "de",
+      "text": "Sie kommt aus Österreich.",
+      "speak": "Sie kommt aus Österreich.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/e6cf5815af0c.mp3",
+      "lang": "de",
+      "text": "Sie spricht Französisch.",
+      "speak": "Sie spricht Französisch.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/f7b4d174949f.mp3",
+      "lang": "de",
+      "text": "sieb",
+      "speak": "sieb",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/cae38317cb98.mp3",
+      "lang": "de",
+      "text": "sieben",
+      "speak": "sieben",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/17bc67fbb0c0.mp3",
+      "lang": "de",
+      "text": "siebzehn",
+      "speak": "siebzehn",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/9b9f1505032c.mp3",
+      "lang": "de",
+      "text": "Spanien",
+      "speak": "Spanien",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/618b70e3017d.mp3",
+      "lang": "de",
+      "text": "Spanisch",
+      "speak": "Spanisch",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/3e82bbe4e589.mp3",
+      "lang": "de",
+      "text": "sprechen",
+      "speak": "sprechen",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/26938a2b5708.mp3",
+      "lang": "de",
+      "text": "Sprechen Sie bitte langsam.",
+      "speak": "Sprechen Sie bitte langsam.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/240c52cccfac.mp3",
+      "lang": "de",
+      "text": "Sprichst du Englisch?",
+      "speak": "Sprichst du Englisch?",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/ccc7ff97ac16.mp3",
+      "lang": "de",
+      "text": "ß",
+      "speak": "ß",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/ff417a035f06.mp3",
+      "lang": "de",
+      "text": "te",
+      "speak": "Te",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/5c703293e5f3.mp3",
+      "lang": "de",
+      "text": "Telugu",
+      "speak": "Telugu",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/9f43ba2d9cf4.mp3",
+      "lang": "de",
+      "text": "Tschüs, bis morgen!",
+      "speak": "Tschüs, bis morgen!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/af557f2ceb57.mp3",
+      "lang": "de",
+      "text": "Tschüs!",
+      "speak": "Tschüs!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/5952e08590c7.mp3",
+      "lang": "de",
+      "text": "tse",
+      "speak": "Ce",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/fa6c98309566.mp3",
+      "lang": "de",
+      "text": "tsett",
+      "speak": "Zett",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/5918bbcb2376.mp3",
+      "lang": "de",
+      "text": "u",
+      "speak": "U",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/8a99960744f1.mp3",
+      "lang": "de",
+      "text": "ü",
+      "speak": "ü",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/8e5187c3e753.mp3",
+      "lang": "de",
+      "text": "ü",
+      "speak": "Ü",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/338f1ce6e336.mp3",
+      "lang": "de",
+      "text": "und",
+      "speak": "und",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/d9e361904c99.mp3",
+      "lang": "de",
+      "text": "üpsilon",
+      "speak": "Ypsilon",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/ae2315f7bfbb.mp3",
+      "lang": "de",
+      "text": "ve",
+      "speak": "We",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/adf155ae9aac.mp3",
+      "lang": "de",
+      "text": "vier",
+      "speak": "vier",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/98617e96c70c.mp3",
+      "lang": "de",
+      "text": "vierzehn",
+      "speak": "vierzehn",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/fdf2c34e7b95.mp3",
+      "lang": "de",
+      "text": "Welche Sprachen sprechen Sie?",
+      "speak": "Welche Sprachen sprechen Sie?",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/755b3170bf09.mp3",
+      "lang": "de",
+      "text": "Wer bist du?",
+      "speak": "Wer bist du?",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/f3908c41fc53.mp3",
+      "lang": "de",
+      "text": "Wer sind Sie?",
+      "speak": "Wer sind Sie?",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/33a9db3e30bf.mp3",
+      "lang": "de",
+      "text": "Wie bitte?",
+      "speak": "Wie bitte?",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/dae7fa388f75.mp3",
+      "lang": "de",
+      "text": "Wie bitte? Können Sie das wiederholen?",
+      "speak": "Wie bitte? Können Sie das wiederholen?",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/fb5ea68af9cb.mp3",
+      "lang": "de",
+      "text": "Wie heißen Sie?",
+      "speak": "Wie heißen Sie?",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/65a105ac6b10.mp3",
+      "lang": "de",
+      "text": "Wie heißt du?",
+      "speak": "Wie heißt du?",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/3cc6b617f9a9.mp3",
+      "lang": "de",
+      "text": "Wie schreibt man das?",
+      "speak": "Wie schreibt man das?",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/c952f24b7808.mp3",
+      "lang": "de",
+      "text": "Wie schreibt man Ihren Namen?",
+      "speak": "Wie schreibt man Ihren Namen?",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/e38251b3c81c.mp3",
+      "lang": "de",
+      "text": "Willkommen!",
+      "speak": "Willkommen!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/4a6de6c8cbac.mp3",
+      "lang": "de",
+      "text": "Wir kommen aus Italien.",
+      "speak": "Wir kommen aus Italien.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/0578be2a3281.mp3",
+      "lang": "de",
+      "text": "Wir sehen uns. Bis morgen!",
+      "speak": "Wir sehen uns. Bis morgen!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/6608b76b27f1.mp3",
+      "lang": "de",
+      "text": "Wir sprechen Spanisch.",
+      "speak": "Wir sprechen Spanisch.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/68c3ad0a537d.mp3",
+      "lang": "de",
+      "text": "yot",
+      "speak": "Jot",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/f2c8570af73b.mp3",
+      "lang": "de",
+      "text": "zehn",
+      "speak": "zehn",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/6eea3b36bd18.mp3",
+      "lang": "de",
+      "text": "zwanzig",
+      "speak": "zwanzig",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/01b3a4d84953.mp3",
+      "lang": "de",
+      "text": "zwei",
+      "speak": "zwei",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/de/1b5bf6c72e2b.mp3",
+      "lang": "de",
+      "text": "zwölf",
+      "speak": "zwölf",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/394ed08477f6.mp3",
+      "lang": "en",
+      "text": " / ",
+      "speak": " / ",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/afa0b9fc0a82.mp3",
+      "lang": "en",
+      "text": " + ",
+      "speak": " + ",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/8bb20d64209b.mp3",
+      "lang": "en",
+      "text": " and ",
+      "speak": " and ",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/6b5e483cc55f.mp3",
+      "lang": "en",
+      "text": " can sound abrupt in real life. The normal way to ask is ",
+      "speak": " can sound abrupt in real life. The normal way to ask is ",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/4ea50c65167d.mp3",
+      "lang": "en",
+      "text": " does not follow the ",
+      "speak": " does not follow the ",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/1fa5640fe3be.mp3",
+      "lang": "en",
+      "text": " for other people, not for yourself.",
+      "speak": " for other people, not for yourself.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/0fb3a973cdbd.mp3",
+      "lang": "en",
+      "text": " have an article, so they take ",
+      "speak": " have an article, so they take ",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/ff45c55394f7.mp3",
+      "lang": "en",
+      "text": " is quite formal and slightly old-fashioned.",
+      "speak": " is quite formal and slightly old-fashioned.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/90b5503e7470.mp3",
+      "lang": "en",
+      "text": " loses ",
+      "speak": " loses ",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/d259950ea5ab.mp3",
+      "lang": "en",
+      "text": " loses its final s: ",
+      "speak": " loses its final s: ",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/21bbd9d60219.mp3",
+      "lang": "en",
+      "text": " means \"Once again, please.\"",
+      "speak": " means \"Once again, please.\"",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/37ff456d70fd.mp3",
+      "lang": "en",
+      "text": " means \"Pardon?\"",
+      "speak": " means \"Pardon?\"",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/8c61b5d6d216.mp3",
+      "lang": "en",
+      "text": " means \"See you later!\"",
+      "speak": " means \"See you later!\"",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/25efdbb4af1f.mp3",
+      "lang": "en",
+      "text": " means \"That is correct.\"",
+      "speak": " means \"That is correct.\"",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/fb34e0dc9f95.mp3",
+      "lang": "en",
+      "text": " or ",
+      "speak": " or ",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/2e5e09d1c528.mp3",
+      "lang": "en",
+      "text": " pattern. Learn it as a whole word.",
+      "speak": " pattern. Learn it as a whole word.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/24f13713182e.mp3",
+      "lang": "en",
+      "text": ", ",
+      "speak": ", ",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/0c7e743b1600.mp3",
+      "lang": "en",
+      "text": ":",
+      "speak": ":",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/8870801f6d1b.mp3",
+      "lang": "en",
+      "text": ": ",
+      "speak": ": ",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/038bff7a66dc.mp3",
+      "lang": "en",
+      "text": ".",
+      "speak": ".",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/c1306b6dff33.mp3",
+      "lang": "en",
+      "text": ". Mark the lesson as completed to save your progress.",
+      "speak": ". Mark the lesson as completed to save your progress.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/4f24c93a36b3.mp3",
+      "lang": "en",
+      "text": "A warm welcome!",
+      "speak": "A warm welcome!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/560658d3fab7.mp3",
+      "lang": "en",
+      "text": "Arabic",
+      "speak": "Arabic",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/1c3af86e51d8.mp3",
+      "lang": "en",
+      "text": "Ask and answer W-questions and yes/no questions.",
+      "speak": "Ask and answer W-questions and yes/no questions.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/0db708aba040.mp3",
+      "lang": "en",
+      "text": "Austria",
+      "speak": "Austria",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/398eedb67db6.mp3",
+      "lang": "en",
+      "text": "Bye, see you tomorrow!",
+      "speak": "Bye, see you tomorrow!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/ed388169d532.mp3",
+      "lang": "en",
+      "text": "Bye!",
+      "speak": "Bye!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/ec09b3c6ef0f.mp3",
+      "lang": "en",
+      "text": "Can you spell that?",
+      "speak": "Can you spell that?",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/1baec7620b97.mp3",
+      "lang": "en",
+      "text": "correct",
+      "speak": "correct",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/c2b514823f9c.mp3",
+      "lang": "en",
+      "text": "England",
+      "speak": "England",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/e5652c279591.mp3",
+      "lang": "en",
+      "text": "English",
+      "speak": "English",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/07c3f1254351.mp3",
+      "lang": "en",
+      "text": "Excuse me / sorry",
+      "speak": "Excuse me / sorry",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/9068a2b9e4e2.mp3",
+      "lang": "en",
+      "text": "France",
+      "speak": "France",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/92c22a23588c.mp3",
+      "lang": "en",
+      "text": "French",
+      "speak": "French",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/f39937caa0c7.mp3",
+      "lang": "en",
+      "text": "German",
+      "speak": "German",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/c1332c0b4d31.mp3",
+      "lang": "en",
+      "text": "Germany",
+      "speak": "Germany",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/7d666dc37b30.mp3",
+      "lang": "en",
+      "text": "Good day / Hello!",
+      "speak": "Good day / Hello!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/bb7ad199873f.mp3",
+      "lang": "en",
+      "text": "Good evening!",
+      "speak": "Good evening!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/256bab08d7ee.mp3",
+      "lang": "en",
+      "text": "Good morning!",
+      "speak": "Good morning!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/41e987bf1ef0.mp3",
+      "lang": "en",
+      "text": "Good night!",
+      "speak": "Good night!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/186040f21b39.mp3",
+      "lang": "en",
+      "text": "Goodbye!",
+      "speak": "Goodbye!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/95d9ca59472f.mp3",
+      "lang": "en",
+      "text": "Greet people and say goodbye in formal and informal situations.",
+      "speak": "Greet people and say goodbye in formal and informal situations.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/0aea326271d7.mp3",
+      "lang": "en",
+      "text": "Hello, Anna!",
+      "speak": "Hello, Anna!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/6fa534d36bb4.mp3",
+      "lang": "en",
+      "text": "Hello!",
+      "speak": "Hello!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/2aea4149557c.mp3",
+      "lang": "en",
+      "text": "Hello! / Good day!",
+      "speak": "Hello! / Good day!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/02f73bb7d035.mp3",
+      "lang": "en",
+      "text": "Hi!",
+      "speak": "Hi!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/32ac5dca320d.mp3",
+      "lang": "en",
+      "text": "Hindi",
+      "speak": "Hindi",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/818fbe7f4913.mp3",
+      "lang": "en",
+      "text": "How do you spell that?",
+      "speak": "How do you spell that?",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/023e5ba07878.mp3",
+      "lang": "en",
+      "text": "How do you spell your name?",
+      "speak": "How do you spell your name?",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/207ee47c569a.mp3",
+      "lang": "en",
+      "text": "I don't understand.",
+      "speak": "I don't understand.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/9e55cff3c729.mp3",
+      "lang": "en",
+      "text": "I understand.",
+      "speak": "I understand.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/035ad11159f9.mp3",
+      "lang": "en",
+      "text": "I'm sorry.",
+      "speak": "I'm sorry.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/af77f81a7e68.mp3",
+      "lang": "en",
+      "text": "India",
+      "speak": "India",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/95e980846b19.mp3",
+      "lang": "en",
+      "text": "Introduce yourself and ask another person's name.",
+      "speak": "Introduce yourself and ask another person's name.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/3087ed65eebb.mp3",
+      "lang": "en",
+      "text": "Italian",
+      "speak": "Italian",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/e4a6a1ebdac7.mp3",
+      "lang": "en",
+      "text": "Italy",
+      "speak": "Italy",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/7db19fb4d426.mp3",
+      "lang": "en",
+      "text": "language(s)",
+      "speak": "language(s)",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/9b9c01ac210d.mp3",
+      "lang": "en",
+      "text": "My name is …",
+      "speak": "My name is",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/567c4f66109e.mp3",
+      "lang": "en",
+      "text": "My name is Ravi.",
+      "speak": "My name is Ravi.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/b5755596e87c.mp3",
+      "lang": "en",
+      "text": "Once again, please.",
+      "speak": "Once again, please.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/ae5c900cfbcf.mp3",
+      "lang": "en",
+      "text": "Pardon? / Excuse me?",
+      "speak": "Pardon? / Excuse me?",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/005d483fb018.mp3",
+      "lang": "en",
+      "text": "Please / you're welcome",
+      "speak": "Please / you're welcome",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/b01403dcb7b7.mp3",
+      "lang": "en",
+      "text": "Pleased to meet you.",
+      "speak": "Pleased to meet you.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/b84af30784a0.mp3",
+      "lang": "en",
+      "text": "Poland",
+      "speak": "Poland",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/f8b9fac41036.mp3",
+      "lang": "en",
+      "text": "Say only your surname: ",
+      "speak": "Say only your surname: ",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/ed79b7214051.mp3",
+      "lang": "en",
+      "text": "Say where you come from and which languages you speak.",
+      "speak": "Say where you come from and which languages you speak.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/e2550876137b.mp3",
+      "lang": "en",
+      "text": "See you later!",
+      "speak": "See you later!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/dddf5f5e1b62.mp3",
+      "lang": "en",
+      "text": "See you soon!",
+      "speak": "See you soon!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/1c614d516d46.mp3",
+      "lang": "en",
+      "text": "See you tomorrow!",
+      "speak": "See you tomorrow!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/f9cb66b9d2a1.mp3",
+      "lang": "en",
+      "text": "Slowly, please.",
+      "speak": "Slowly, please.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/749f1d136fbe.mp3",
+      "lang": "en",
+      "text": "Spain",
+      "speak": "Spain",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/55353e396461.mp3",
+      "lang": "en",
+      "text": "Spanish",
+      "speak": "Spanish",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/ad53384442a7.mp3",
+      "lang": "en",
+      "text": "Spell names and understand the German alphabet.",
+      "speak": "Spell names and understand the German alphabet.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/8f42a05a8460.mp3",
+      "lang": "en",
+      "text": "Survival phrases: use the slow button to repeat them at your own pace.",
+      "speak": "Survival phrases: use the slow button to repeat them at your own pace.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/46a1c6279ebb.mp3",
+      "lang": "en",
+      "text": "Switzerland",
+      "speak": "Switzerland",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/0338c4522e1e.mp3",
+      "lang": "en",
+      "text": "Tap a phrase to see a model answer.",
+      "speak": "Tap a phrase to see a model answer.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/51b41e0c20f4.mp3",
+      "lang": "en",
+      "text": "Tap languages to build your own sentence.",
+      "speak": "Tap languages to build your own sentence.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/0250f7cfd178.mp3",
+      "lang": "en",
+      "text": "Telugu",
+      "speak": "Telugu",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/d27bf586e3ef.mp3",
+      "lang": "en",
+      "text": "Thank you!",
+      "speak": "Thank you!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/9c331d8ad9d5.mp3",
+      "lang": "en",
+      "text": "The German alphabet has 26 basic letters plus ",
+      "speak": "The German alphabet has 26 basic letters plus ",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/9f3d8818e58a.mp3",
+      "lang": "en",
+      "text": "to speak",
+      "speak": "to speak",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/c2aeb502cfe2.mp3",
+      "lang": "en",
+      "text": "Turkey",
+      "speak": "Turkey",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/45c5751d39d7.mp3",
+      "lang": "en",
+      "text": "Type your name. You will see and hear it spelled with German letter names.",
+      "speak": "Type your name. You will see and hear it spelled with German letter names.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/6a5122f5d876.mp3",
+      "lang": "en",
+      "text": "Understand and use numbers from 0 to 20.",
+      "speak": "Understand and use numbers from 0 to 20.",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/6eb0a8ce1af7.mp3",
+      "lang": "en",
+      "text": "Use ",
+      "speak": "Use ",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/ae4399edec0f.mp3",
+      "lang": "en",
+      "text": "Use personal pronouns and conjugate ",
+      "speak": "Use personal pronouns and conjugate ",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/30595d2662f8.mp3",
+      "lang": "en",
+      "text": "Welcome!",
+      "speak": "Welcome!",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/44d31e329175.mp3",
+      "lang": "en",
+      "text": "What is your name? (formal)",
+      "speak": "What is your name? (formal)",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/af0d4cded574.mp3",
+      "lang": "en",
+      "text": "What is your name? (informal)",
+      "speak": "What is your name? (informal)",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/f60c737229ea.mp3",
+      "lang": "en",
+      "text": "Who are you? (formal)",
+      "speak": "Who are you? (formal)",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/01dec44c0338.mp3",
+      "lang": "en",
+      "text": "Who are you? (informal)",
+      "speak": "Who are you? (informal)",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/6e23513a52bc.mp3",
+      "lang": "en",
+      "text": "wrong / incorrect",
+      "speak": "wrong / incorrect",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/e1dc803311c8.mp3",
+      "lang": "en",
+      "text": "Yes. ",
+      "speak": "Yes. ",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/b674fbb41b9f.mp3",
+      "lang": "en",
+      "text": "You have reached the end of ",
+      "speak": "You have reached the end of ",
+      "lessons": [
+        "a1-l01"
+      ]
+    },
+    {
+      "file": "/audio/en/f5896cf3fc7d.mp3",
+      "lang": "en",
+      "text": "Your teacher says something and you did not understand. What can you say?",
+      "speak": "Your teacher says something and you did not understand. What can you say?",
+      "lessons": [
+        "a1-l01"
+      ]
+    }
+  ]
+}

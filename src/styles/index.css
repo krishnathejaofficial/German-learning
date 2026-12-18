@@ -1,0 +1,180 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Fonts: each @fontsource weight file covers latin and latin-ext via unicode-range,
+   so the umlauts and the Eszett render in both families. */
+@import '@fontsource/lato/400.css';
+@import '@fontsource/lato/700.css';
+@import '@fontsource/lato/400-italic.css';
+@import '@fontsource/playfair-display/500.css';
+@import '@fontsource/playfair-display/600.css';
+@import '@fontsource/playfair-display/700.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html[data-text-size='lg'] {
+    font-size: 112.5%;
+  }
+  html[data-text-size='xl'] {
+    font-size: 125%;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    color: var(--heading);
+    letter-spacing: -0.01em;
+  }
+  /* Playfair defaults to old-style figures ("A1" reads like "Ai"): use lining numerals. */
+  h1,
+  h2,
+  h3,
+  .font-serif {
+    font-variant-numeric: lining-nums;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--on-accent-soft);
+  }
+}
+
+/* In-app reduce-motion setting (the OS preference is honoured by the media query below). */
+html[data-reduce-motion='true'] *,
+html[data-reduce-motion='true'] *::before,
+html[data-reduce-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* German text that is being learned: large and clear */
+  .de-text {
+    font-size: 1.375rem; /* 22px */
+    line-height: 1.35;
+    font-weight: 700;
+  }
+  @media (max-width: 640px) {
+    .de-text {
+      font-size: 1.2rem;
+    }
+  }
+
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  /* Soft, blurred four-colour swirl from the logo (hero backgrounds). */
+  .swirl-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .swirl-bg > span {
+    position: absolute;
+    width: 46%;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    filter: blur(70px);
+    opacity: 0.32;
+    animation: swirl-drift 24s ease-in-out infinite alternate;
+  }
+  [data-theme='dark'] .swirl-bg > span {
+    opacity: 0.26;
+  }
+  .swirl-bg > span:nth-child(1) {
+    background: var(--color-logo-teal);
+    left: -8%;
+    top: -12%;
+  }
+  .swirl-bg > span:nth-child(2) {
+    background: var(--color-logo-yellow);
+    left: 30%;
+    top: -22%;
+    animation-delay: -6s;
+  }
+  .swirl-bg > span:nth-child(3) {
+    background: var(--color-logo-flame);
+    right: -10%;
+    top: 18%;
+    opacity: 0.2;
+    animation-delay: -12s;
+  }
+  .swirl-bg > span:nth-child(4) {
+    background: var(--color-logo-blue);
+    left: 14%;
+    bottom: -30%;
+    animation-delay: -18s;
+  }
+
+  .waveform > i {
+    display: inline-block;
+    width: 3px;
+    border-radius: 2px;
+    background: currentColor;
+    animation: wave 0.9s ease-in-out infinite;
+  }
+  .waveform > i:nth-child(2) {
+    animation-delay: -0.2s;
+  }
+  .waveform > i:nth-child(3) {
+    animation-delay: -0.4s;
+  }
+  .waveform > i:nth-child(4) {
+    animation-delay: -0.6s;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes swirl-drift {
+  from {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  to {
+    transform: translate(6%, 4%) rotate(25deg) scale(1.08);
+  }
+}
+@keyframes wave {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 14px;
+  }
+}

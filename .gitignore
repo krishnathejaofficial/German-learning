@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+playwright-report
+test-results
+.env
+.env.*
+*.local
+.claude/settings.local.json
+
+# Third-party source material (copyrighted, kept local only)
+source-material/*.pptx
