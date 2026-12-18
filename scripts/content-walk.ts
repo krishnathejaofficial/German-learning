@@ -1,17 +1,17 @@
 /** Shared helpers for scripts that walk lesson content. */
-import type { Spoken } from '../src/content/schema/index.ts';
+import type { LangText } from '../src/content/schema/index.ts';
 
 export interface Found<T> {
   path: string;
   value: T;
 }
 
-export function isSpoken(v: unknown): v is Spoken {
+export function isLangText(v: unknown): v is LangText {
   return (
     typeof v === 'object' &&
     v !== null &&
-    typeof (v as Spoken).text === 'string' &&
-    ((v as Spoken).lang === 'de' || (v as Spoken).lang === 'en')
+    typeof (v as LangText).text === 'string' &&
+    ((v as LangText).lang === 'de' || (v as LangText).lang === 'en')
   );
 }
 

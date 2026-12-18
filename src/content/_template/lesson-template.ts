@@ -6,7 +6,7 @@
  * - Every spoken text is de('...') or en('...'). Mixed text uses rich('English ', de('Deutsch')).
  * - Text not in the source gets { origin: 'added' }. Corrections keep sourceOriginal.
  * - The last slide must be 'lesson-complete'. Every section needs at least one slide.
- * - Never invent German content beyond pronunciation aids, derived practice and flagged notes.
+ * - Never invent German content beyond derived practice and flagged notes.
  */
 import { de, en, rich, row } from '../helpers.ts';
 import type { Lesson, VocabRow } from '../schema/index.ts';

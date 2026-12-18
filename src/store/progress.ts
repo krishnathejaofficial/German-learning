@@ -13,6 +13,8 @@ export interface LessonProgress {
   completedAt: string | null;
   /** Best results of small checks on slides, keyed by item id: true = correct. */
   checks: Record<string, boolean>;
+  /** Learner ticks on checklists (study tips, self-check), keyed by item id. */
+  ticks: Record<string, boolean>;
 }
 
 export interface ProgressData {
@@ -27,6 +29,7 @@ interface ProgressActions {
   visitSlide: (lessonId: string, index: number, slideId: string) => void;
   addTime: (lessonId: string, ms: number) => void;
   recordCheck: (lessonId: string, itemId: string, correct: boolean) => void;
+  setTick: (lessonId: string, itemId: string, value: boolean) => void;
   completeLesson: (lessonId: string) => void;
   resetLesson: (lessonId: string) => void;
   resetAll: () => void;
@@ -35,7 +38,7 @@ interface ProgressActions {
 export type ProgressState = ProgressData & ProgressActions;
 
 export const PROGRESS_KEY = 'aa-german-progress';
-export const PROGRESS_VERSION = 1;
+export const PROGRESS_VERSION = 2;
 
 export const emptyProgress = (): ProgressData => ({
   lessons: {},
@@ -51,6 +54,7 @@ export const emptyLesson = (): LessonProgress => ({
   timeSpentMs: 0,
   completedAt: null,
   checks: {},
+  ticks: {},
 });
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -62,12 +66,15 @@ function bumpStreak(streak: ProgressData['streak']): ProgressData['streak'] {
   return { count: streak.lastDay === yesterday ? streak.count + 1 : 1, lastDay: d };
 }
 
-/** Migrations from older persisted versions. Version 0 = unversioned prototype data. */
+/**
+ * Migrations from older persisted versions. Version 0 = unversioned prototype data;
+ * version 2 added `ticks`. Every lesson record is filled up with the current defaults.
+ */
 export function migrateProgress(persisted: unknown, version: number): ProgressData {
   const base = emptyProgress();
   if (!persisted || typeof persisted !== 'object') return base;
   const p = persisted as Partial<ProgressData>;
-  if (version < 1) {
+  if (version < PROGRESS_VERSION) {
     const lessons: Record<string, LessonProgress> = {};
     for (const [id, l] of Object.entries(p.lessons ?? {})) {
       lessons[id] = { ...emptyLesson(), ...(l as Partial<LessonProgress>) };
@@ -115,6 +122,8 @@ export const useProgress = create<ProgressState>()(
               xp: s.xp + (correct && before !== true ? 5 : 0),
             };
           }),
+        setTick: (lessonId, itemId, value) =>
+          set((s) => patchLesson(s, lessonId, (l) => ({ ticks: { ...l.ticks, [itemId]: value } }))),
         completeLesson: (lessonId) =>
           set((s) => {
             const wasDone = Boolean(s.lessons[lessonId]?.completedAt);

@@ -4,12 +4,8 @@ import type { SlideOf } from '../../content/schema/index.ts';
 import type { SlideProps } from '../lesson-player/SlideRenderer.tsx';
 import { Icon } from '../../components/ui/Icon.tsx';
 import { SwirlBackground } from '../../components/ui/Ornament.tsx';
-import { SpeakButton } from '../../components/speech/SpeakButton.tsx';
-import { usePrimaryAudio } from '../lesson-player/primaryAudio.tsx';
-import { playSequence } from '../../services/speech/player.ts';
 
 export default function CoverSlide({ slide, onNext }: SlideProps<SlideOf<'cover'>>) {
-  usePrimaryAudio(() => void playSequence([[slide.kicker, slide.heading]], { key: 'cover' }));
   return (
     <section
       className="relative isolate overflow-hidden rounded-3xl bg-royal-900 px-6 py-9 text-center text-ivory-50 shadow-[var(--shadow)] sm:px-12 sm:py-11"
@@ -44,10 +40,6 @@ export default function CoverSlide({ slide, onNext }: SlideProps<SlideOf<'cover'
         >
           {slide.subtitle.text}
         </motion.p>
-        <div className="flex items-center gap-2">
-          <SpeakButton item={slide.heading} size="lg" tone="onDark" />
-          <SpeakButton item={slide.subtitle} size="sm" showSlow={false} tone="onDark" />
-        </div>
         <div
           className="my-2 h-px w-40 bg-gradient-to-r from-transparent via-gold-400 to-transparent"
           aria-hidden="true"

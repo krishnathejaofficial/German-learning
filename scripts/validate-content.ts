@@ -8,7 +8,7 @@
  */
 import { levels, LESSONS_PER_LEVEL } from '../src/content/registry.ts';
 import { LessonSchema } from '../src/content/schema/index.ts';
-import { isSpoken, walk } from './content-walk.ts';
+import { isLangText, walk } from './content-walk.ts';
 
 const FORBIDDEN = [/klett/i, /netzwerk/i];
 const errors: string[] = [];
@@ -65,13 +65,13 @@ for (const level of levels) {
         if (typeof o.sourceOriginal === 'string') {
           corrections++;
           if (report) {
-            const now = isSpoken(o) ? o.text : isSpoken(o.de) ? o.de.text : '(see path)';
+            const now = isLangText(o) ? o.text : isLangText(o.de) ? o.de.text : '(see path)';
             console.log(`  correction  ${path}\n    PPT: ${o.sourceOriginal}\n    now: ${now}`);
           }
         }
         if (o.origin === 'added') {
           additions++;
-          if (report) console.log(`  added       ${path}${isSpoken(o) ? `  "${o.text}"` : ''}`);
+          if (report) console.log(`  added       ${path}${isLangText(o) ? `  "${o.text}"` : ''}`);
         }
       }
     });

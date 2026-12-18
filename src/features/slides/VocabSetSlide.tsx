@@ -10,12 +10,10 @@ import {
   Shuffle,
   SpellCheck,
 } from 'lucide-react';
-import type { SlideOf, Spoken, VocabRow } from '../../content/schema/index.ts';
+import type { SlideOf, VocabRow } from '../../content/schema/index.ts';
 import type { SlideProps } from '../lesson-player/SlideRenderer.tsx';
 import { SlideFrame } from './SlideFrame.tsx';
 import { Tags, VocabRowView } from './VocabRowView.tsx';
-import { ListenAll } from '../../components/speech/ListenAll.tsx';
-import { SpeakButton } from '../../components/speech/SpeakButton.tsx';
 import { Segmented } from '../../components/ui/Tabs.tsx';
 import { Button, IconButton } from '../../components/ui/Button.tsx';
 import { MultipleChoice } from '../exercises/MultipleChoice.tsx';
@@ -23,38 +21,28 @@ import { shuffle } from '../../utils/format.ts';
 
 type Mode = 'list' | 'cards' | 'test';
 
-export function rowsForListening(items: VocabRow[]): Spoken[][] {
-  return items.map((r) => [r.de, r.en]);
-}
-
 export default function VocabSetSlide({ slide, lesson }: SlideProps<SlideOf<'vocab-set'>>) {
   const [mode, setMode] = useState<Mode>('list');
-  const [activeRow, setActiveRow] = useState(-1);
   return (
     <SlideFrame
       slide={slide}
       actions={
-        <>
-          <Segmented<Mode>
-            label="Practice mode"
-            value={mode}
-            onChange={setMode}
-            options={[
-              { value: 'list', label: 'List', icon: List },
-              { value: 'cards', label: 'Flashcards', icon: Layers },
-              { value: 'test', label: 'Test', icon: SpellCheck },
-            ]}
-          />
-          {mode === 'list' && (
-            <ListenAll rows={rowsForListening(slide.items)} onRow={setActiveRow} />
-          )}
-        </>
+        <Segmented<Mode>
+          label="Practice mode"
+          value={mode}
+          onChange={setMode}
+          options={[
+            { value: 'list', label: 'List', icon: List },
+            { value: 'cards', label: 'Flashcards', icon: Layers },
+            { value: 'test', label: 'Test', icon: SpellCheck },
+          ]}
+        />
       }
     >
       {mode === 'list' && (
         <ul className="grid gap-2">
-          {slide.items.map((r, i) => (
-            <VocabRowView key={r.id} row={r} active={activeRow === i} />
+          {slide.items.map((r) => (
+            <VocabRowView key={r.id} row={r} />
           ))}
         </ul>
       )}
@@ -117,7 +105,6 @@ function Flashcards({ items }: { items: VocabRow[] }) {
         <IconButton label="Previous card" onClick={() => move(-1)}>
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
         </IconButton>
-        <SpeakButton item={flipped ? card.en : card.de} />
         <span className="min-w-16 text-center text-sm font-bold text-muted" aria-live="polite">
           {i + 1} / {order.length}
         </span>

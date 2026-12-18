@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { CircleCheck, CircleX, RotateCcw } from 'lucide-react';
 import type { ExerciseItem } from '../../content/schema/index.ts';
 import { RichText } from '../../components/ui/RichText.tsx';
-import { SpeakButton } from '../../components/speech/SpeakButton.tsx';
 import { useProgress } from '../../store/progress.ts';
 import { shuffle } from '../../utils/format.ts';
 
@@ -13,14 +12,18 @@ export function MultipleChoice({
   item,
   lessonId,
   title,
+  onResult,
 }: {
   item: MC;
   lessonId: string;
   title?: string;
+  /** Called once, with the first answer's result. */
+  onResult?: (correct: boolean) => void;
 }) {
   const [options] = useState(() => shuffle(item.options));
   const [picked, setPicked] = useState<number | null>(null);
   const record = useProgress((s) => s.recordCheck);
+  const [reported, setReported] = useState(false);
   const chosen = picked === null ? null : options[picked]!;
 
   return (
@@ -49,6 +52,10 @@ export function MultipleChoice({
                 onClick={() => {
                   setPicked(i);
                   record(lessonId, item.id, o.correct);
+                  if (!reported) {
+                    setReported(true);
+                    onResult?.(o.correct);
+                  }
                 }}
                 className={`flex min-h-12 flex-1 items-center gap-2 rounded-xl border-2 px-3 text-left font-bold transition-colors disabled:opacity-60 ${
                   state === 'right'
@@ -64,7 +71,6 @@ export function MultipleChoice({
                 {state === 'wrong' && <CircleX className="h-5 w-5 shrink-0" aria-hidden="true" />}
                 <span lang={o.text.lang}>{o.text.text}</span>
               </button>
-              <SpeakButton item={o.text} size="sm" showSlow={false} />
             </li>
           );
         })}

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { Slide } from '../../content/schema/index.ts';
 import { Callout } from '../../components/ui/Callout.tsx';
 import { RichText } from '../../components/ui/RichText.tsx';
-import { Speakable } from '../../components/speech/Speakable.tsx';
+import { LangSpan } from '../../components/ui/LangSpan.tsx';
 
 /** Common slide chrome: heading, optional German heading, intro, body, tips. */
 export function SlideFrame({
@@ -22,7 +22,7 @@ export function SlideFrame({
             {slide.title && <h2 className="text-2xl font-semibold sm:text-3xl">{slide.title}</h2>}
             {slide.titleDe && (
               <p className="de-text mt-1">
-                <Speakable item={slide.titleDe} />
+                <LangSpan item={slide.titleDe} />
               </p>
             )}
           </div>

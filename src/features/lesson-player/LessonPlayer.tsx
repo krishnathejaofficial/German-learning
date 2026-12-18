@@ -5,40 +5,17 @@ import { ArrowLeft, ArrowRight, CircleCheck } from 'lucide-react';
 import type { Lesson, LessonMeta } from '../../content/schema/index.ts';
 import { getLevel } from '../../content/registry.ts';
 import { useProgress } from '../../store/progress.ts';
-import { stopSpeech } from '../../services/speech/player.ts';
 import { Button } from '../../components/ui/Button.tsx';
 import { Icon } from '../../components/ui/Icon.tsx';
-import { PrimaryAudioProvider, usePrimaryAudioHandle } from './primaryAudio.tsx';
 import { SlideRenderer } from './SlideRenderer.tsx';
 import { useSwipe } from './useSwipe.ts';
-
-export function LessonPlayer(props: {
-  meta: LessonMeta;
-  lesson: Lesson;
-  startFromBeginning?: boolean;
-}) {
-  return (
-    <PrimaryAudioProvider>
-      <Player {...props} />
-    </PrimaryAudioProvider>
-  );
-}
 
 function isTypingTarget(el: EventTarget | null): boolean {
   if (!(el instanceof HTMLElement)) return false;
   return el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName);
 }
 
-function isInteractive(el: EventTarget | null): boolean {
-  if (!(el instanceof HTMLElement)) return false;
-  return Boolean(
-    el.closest(
-      'button, a, input, textarea, select, [role="button"], [role="tab"], [contenteditable="true"]',
-    ),
-  );
-}
-
-function Player({
+export function LessonPlayer({
   meta,
   lesson,
   startFromBeginning,
@@ -59,7 +36,6 @@ function Player({
   const visitSlide = useProgress((s) => s.visitSlide);
   const addTime = useProgress((s) => s.addTime);
   const completeLesson = useProgress((s) => s.completeLesson);
-  const primary = usePrimaryAudioHandle();
   const slide = lesson.slides[index]!;
   const isLast = index === total - 1;
 
@@ -92,9 +68,6 @@ function Player({
     };
   }, [addTime, lesson.id]);
 
-  // Stop audio when leaving a slide or the lesson.
-  useEffect(() => () => stopSpeech(), [index]);
-
   const go = useCallback(
     (to: number) => {
       if (to < 0 || to >= total || to === index) return;
@@ -115,6 +88,13 @@ function Player({
     [isLast, complete, go, index],
   );
   const back = useCallback(() => go(index - 1), [go, index]);
+  const goToSlide = useCallback(
+    (slideId: string) => {
+      const to = lesson.slides.findIndex((s) => s.id === slideId);
+      if (to >= 0) go(to);
+    },
+    [go, lesson.slides],
+  );
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -127,17 +107,11 @@ function Player({
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         back();
-      } else if (e.key === ' ' && !isInteractive(e.target)) {
-        const h = primary?.get();
-        if (h) {
-          e.preventDefault();
-          h();
-        }
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [go, back, index, isLast, primary]);
+  }, [go, back, index, isLast]);
 
   const swipe = useSwipe({ onLeft: () => !isLast && go(index + 1), onRight: back });
 
@@ -229,7 +203,7 @@ function Player({
             data-testid="slide"
             data-slide-id={slide.id}
           >
-            <SlideRenderer slide={slide} lesson={lesson} onNext={next} />
+            <SlideRenderer slide={slide} lesson={lesson} onNext={next} goTo={goToSlide} />
           </motion.div>
         </AnimatePresence>
       </div>

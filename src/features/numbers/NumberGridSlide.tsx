@@ -1,32 +1,17 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import {
-  ArrowDown01,
-  ArrowUp01,
-  CircleCheck,
-  CircleX,
-  Grid3x3,
-  Headphones,
-  Play,
-  Repeat,
-  Shuffle,
-  Sparkles,
-  Square,
-} from 'lucide-react';
+import { CircleCheck, CircleX, Grid3x3, ListChecks, Repeat, Sparkles } from 'lucide-react';
 import type { SlideOf } from '../../content/schema/index.ts';
 import type { SlideProps } from '../lesson-player/SlideRenderer.tsx';
 import { SlideFrame } from '../slides/SlideFrame.tsx';
 import { Segmented } from '../../components/ui/Tabs.tsx';
 import { Button } from '../../components/ui/Button.tsx';
 import { RichText } from '../../components/ui/RichText.tsx';
-import { SpeakButton } from '../../components/speech/SpeakButton.tsx';
-import { playSequence, speak, stopSpeech, useIsSpeaking } from '../../services/speech/player.ts';
-import { usePrimaryAudio } from '../lesson-player/primaryAudio.tsx';
 import { useProgress } from '../../store/progress.ts';
 import { shuffle } from '../../utils/format.ts';
 
 type Item = SlideOf<'number-grid'>['items'][number];
-type Mode = 'explore' | 'count' | 'quiz';
+type Mode = 'explore' | 'quiz';
 
 export default function NumberGridSlide({ slide, lesson }: SlideProps<SlideOf<'number-grid'>>) {
   const [mode, setMode] = useState<Mode>('explore');
@@ -37,20 +22,15 @@ export default function NumberGridSlide({ slide, lesson }: SlideProps<SlideOf<'n
         <Segmented<Mode>
           label="Numbers mode"
           value={mode}
-          onChange={(m) => {
-            stopSpeech();
-            setMode(m);
-          }}
+          onChange={setMode}
           options={[
             { value: 'explore', label: 'Explore', icon: Grid3x3 },
-            { value: 'count', label: 'Count along', icon: Repeat },
-            { value: 'quiz', label: 'Quiz', icon: Headphones },
+            { value: 'quiz', label: 'Quiz', icon: ListChecks },
           ]}
         />
       }
     >
       {mode === 'explore' && <Explore items={slide.items} />}
-      {mode === 'count' && <CountAlong items={slide.items} />}
       {mode === 'quiz' && <Quiz items={slide.items} lessonId={lesson.id} />}
     </SlideFrame>
   );
@@ -58,36 +38,31 @@ export default function NumberGridSlide({ slide, lesson }: SlideProps<SlideOf<'n
 
 function Grid({
   items,
-  highlight,
   selected,
   onPick,
 }: {
   items: Item[];
-  highlight?: number;
   selected?: number;
   onPick: (it: Item) => void;
 }) {
   return (
     <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7">
       {items.map((it) => {
-        const lit = highlight === it.value;
         const sel = selected === it.value;
         return (
           <li key={it.value}>
             <motion.button
               type="button"
               onClick={() => onPick(it)}
-              animate={lit ? { scale: 1.06 } : { scale: 1 }}
+              animate={sel ? { scale: 1.04 } : { scale: 1 }}
               aria-label={`${it.value}: ${it.de.text}${it.irregular ? ', irregular' : ''}`}
               aria-pressed={sel}
               className={`relative flex w-full flex-col items-center gap-0.5 rounded-2xl border-2 px-2 py-3 transition-colors ${
-                lit
-                  ? 'border-primary bg-primary text-on-primary'
-                  : sel
-                    ? 'border-primary bg-primary-soft text-on-primary-soft'
-                    : it.irregular
-                      ? 'border-accent bg-accent-soft text-on-accent-soft'
-                      : 'border-line bg-surface hover:border-line-strong'
+                sel
+                  ? 'border-primary bg-primary-soft text-on-primary-soft'
+                  : it.irregular
+                    ? 'border-accent bg-accent-soft text-on-accent-soft'
+                    : 'border-line bg-surface hover:border-line-strong'
               }`}
             >
               {it.irregular && (
@@ -110,17 +85,10 @@ function Explore({ items }: { items: Item[] }) {
   return (
     <div className="flex flex-col gap-4">
       <p className="flex items-center gap-2 text-sm text-muted">
-        <Sparkles className="h-4 w-4 text-accent" aria-hidden="true" /> Tap a number to hear it.
+        <Sparkles className="h-4 w-4 text-accent" aria-hidden="true" /> Tap a number for details.
         Gold tiles are irregular forms worth a second look.
       </p>
-      <Grid
-        items={items}
-        selected={sel?.value}
-        onPick={(it) => {
-          setSel(it);
-          void speak(it.de, { key: `num:${it.value}` });
-        }}
-      />
+      <Grid items={items} selected={sel?.value} onPick={setSel} />
       <div aria-live="polite" className="min-h-20">
         {sel && (
           <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface p-4">
@@ -128,7 +96,6 @@ function Explore({ items }: { items: Item[] }) {
             <span lang="de" className="de-text">
               {sel.de.text}
             </span>
-            <SpeakButton item={sel.de} />
             {sel.irregular && (
               <p className="basis-full rounded-xl bg-accent-soft p-3 text-on-accent-soft">
                 <RichText value={sel.irregular.note} />
@@ -137,47 +104,6 @@ function Explore({ items }: { items: Item[] }) {
           </div>
         )}
       </div>
-    </div>
-  );
-}
-
-function CountAlong({ items }: { items: Item[] }) {
-  const [current, setCurrent] = useState<number | undefined>();
-  const [order, setOrder] = useState<Item[]>(items);
-  const key = 'count-along';
-  const playing = useIsSpeaking(key);
-  const run = (seq: Item[]) => {
-    setOrder(seq);
-    void playSequence(
-      seq.map((s) => [s.de]),
-      { key, rowGap: 450, onRow: (i) => setCurrent(i >= 0 ? seq[i]!.value : undefined) },
-    );
-  };
-  usePrimaryAudio(() => (playing ? stopSpeech() : run(items)));
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <Button variant="soft" size="sm" onClick={() => run(items)}>
-          <ArrowUp01 className="h-4 w-4" aria-hidden="true" /> Forwards
-        </Button>
-        <Button variant="soft" size="sm" onClick={() => run([...items].reverse())}>
-          <ArrowDown01 className="h-4 w-4" aria-hidden="true" /> Backwards
-        </Button>
-        <Button variant="soft" size="sm" onClick={() => run(shuffle(items))}>
-          <Shuffle className="h-4 w-4" aria-hidden="true" /> Random
-        </Button>
-        {playing && (
-          <Button size="sm" onClick={stopSpeech}>
-            <Square className="h-4 w-4" aria-hidden="true" /> Stop
-          </Button>
-        )}
-        <p className="text-sm text-muted">Say each number aloud with the voice.</p>
-      </div>
-      <Grid
-        items={playing ? order : items}
-        highlight={current}
-        onPick={(it) => void speak(it.de, { key: `num:${it.value}` })}
-      />
     </div>
   );
 }
@@ -199,8 +125,6 @@ function Quiz({ items, lessonId }: { items: Item[]; lessonId: string }) {
     const others = shuffle(pool.map((p) => p.value).filter((v) => v !== answer)).slice(0, 3);
     return shuffle([answer, ...others]);
   }
-
-  usePrimaryAudio(() => target && void speak(target.de, { key: 'quiz' }));
 
   const pick = (v: number) => {
     if (picked !== null || !target) return;
@@ -233,7 +157,7 @@ function Quiz({ items, lessonId }: { items: Item[]; lessonId: string }) {
         </p>
         <p className="text-muted">
           {score === ROUND
-            ? 'Perfect listening.'
+            ? 'Perfect score.'
             : 'Play another round to practise the ones you missed.'}
         </p>
         <Button onClick={restart}>
@@ -249,18 +173,10 @@ function Quiz({ items, lessonId }: { items: Item[]; lessonId: string }) {
       <p className="text-sm font-bold text-muted">
         Question {q + 1} of {ROUND} · Score {score}
       </p>
-      <p className="text-lg font-bold">Listen, then pick the number you hear.</p>
-      <div className="flex items-center gap-2">
-        <Button size="lg" onClick={() => void speak(target!.de, { key: 'quiz' })}>
-          <Play className="h-5 w-5" aria-hidden="true" /> Play
-        </Button>
-        <Button
-          variant="secondary"
-          onClick={() => void speak(target!.de, { key: 'quiz-slow', slow: true })}
-        >
-          Slowly
-        </Button>
-      </div>
+      <p className="text-lg font-bold">Which number is this?</p>
+      <p className="font-serif text-4xl font-bold text-heading" lang="de">
+        {target!.de.text}
+      </p>
       <ul className="grid w-full max-w-md grid-cols-2 gap-3 sm:grid-cols-4">
         {options.map((v) => {
           const isPicked = picked === v;

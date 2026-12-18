@@ -1,7 +1,6 @@
 import { Outlet, ScrollRestoration } from 'react-router';
 import { Header } from './Header.tsx';
 import { ThemeSync } from '../ThemeSync.tsx';
-import { VoiceNotice } from '../../components/speech/VoiceNotice.tsx';
 
 export function RootLayout() {
   return (
@@ -13,7 +12,6 @@ export function RootLayout() {
         Skip to content
       </a>
       <Header />
-      <VoiceNotice />
       <Outlet />
       <ScrollRestoration />
     </ThemeSync>

@@ -3,8 +3,8 @@
  * Zod schemas are the single source of truth; TypeScript types are inferred from them.
  *
  * Rules (see docs/AUTHORING.md):
- * - Anything that can be spoken is a `Spoken` with an explicit `lang`. Never a bare string.
- * - Mixed-language lines are stored as several `Spoken` runs (`RichText`), never one string.
+ * - Anything that can be spoken is a `LangText` with an explicit `lang`. Never a bare string.
+ * - Mixed-language lines are stored as several `LangText` runs (`RichText`), never one string.
  * - Items corrected against the source keep `sourceOriginal`; items not in the source carry
  *   `origin: 'added'` so they can be listed for review automatically.
  *
@@ -18,7 +18,7 @@ export const LangSchema = z.enum(['de', 'en']);
 export type Lang = z.infer<typeof LangSchema>;
 
 export const ProvenanceFields = {
-  /** 'added' = not in the source PPT (pronunciation aid, derived item, teaching note). */
+  /** 'added' = not in the source PPT (derived item, teaching note). */
   origin: z.enum(['source', 'added']).optional(),
   /** The source text before a correction was applied (Appendix B style corrections). */
   sourceOriginal: z.string().optional(),
@@ -28,21 +28,17 @@ export const ProvenanceFields = {
   authorNote: z.string().optional(),
 };
 
-export const SpokenSchema = z
+export const LangTextSchema = z
   .object({
     text: z.string().min(1),
     lang: LangSchema,
-    /** Override what the speech engine reads, when it mispronounces the display text. */
-    ttsText: z.string().min(1).optional(),
-    /** Pre-recorded audio file; if present it wins over text-to-speech. */
-    audioSrc: z.string().min(1).optional(),
     ...ProvenanceFields,
   })
   .strict();
-export type Spoken = z.infer<typeof SpokenSchema>;
+export type LangText = z.infer<typeof LangTextSchema>;
 
-/** Inline mixed-language text: rendered as runs, German runs are tap-to-hear. */
-export const RichTextSchema = z.array(SpokenSchema).min(1);
+/** Inline mixed-language text, rendered as runs; each run carries its language. */
+export const RichTextSchema = z.array(LangTextSchema).min(1);
 export type RichText = z.infer<typeof RichTextSchema>;
 
 export const IconNameSchema = z.enum([
@@ -91,12 +87,12 @@ export const TagSchema = z.enum(['regional', 'formal', 'informal']);
 export const VocabRowSchema = z
   .object({
     id: z.string().min(1),
-    de: SpokenSchema,
-    en: SpokenSchema,
+    de: LangTextSchema,
+    en: LangTextSchema,
     example: z
       .object({
-        de: SpokenSchema.optional(),
-        en: SpokenSchema.optional(),
+        de: LangTextSchema.optional(),
+        en: LangTextSchema.optional(),
         /** Plain English usage note (not spoken as German). */
         usage: z.string().optional(),
         ...ProvenanceFields,
@@ -125,10 +121,10 @@ export const ExerciseItemSchema = z.discriminatedUnion('kind', [
       kind: z.literal('fill-blank'),
       ...ExerciseBase,
       /** Sentence with a single '___' marking the blank. */
-      sentence: SpokenSchema,
+      sentence: LangTextSchema,
       cue: z.string().optional(),
       accepted: z.array(z.string().min(1)).min(1),
-      fullAnswer: SpokenSchema,
+      fullAnswer: LangTextSchema,
     })
     .strict(),
   z
@@ -139,7 +135,7 @@ export const ExerciseItemSchema = z.discriminatedUnion('kind', [
         .array(
           z
             .object({
-              text: SpokenSchema,
+              text: LangTextSchema,
               correct: z.boolean(),
               feedback: RichTextSchema.optional(),
             })
@@ -154,46 +150,22 @@ export const ExerciseItemSchema = z.discriminatedUnion('kind', [
       ...ExerciseBase,
       tiles: z.array(z.string().min(1)).min(2),
       accepted: z.array(z.string().min(1)).min(1),
-      answer: SpokenSchema,
+      answer: LangTextSchema,
     })
     .strict(),
   z
     .object({
       kind: z.literal('match-pairs'),
       ...ExerciseBase,
-      pairs: z.array(z.object({ left: SpokenSchema, right: SpokenSchema }).strict()).min(2),
-    })
-    .strict(),
-  z
-    .object({
-      kind: z.literal('listen-and-pick'),
-      ...ExerciseBase,
-      audio: SpokenSchema,
-      options: z.array(z.string().min(1)).min(2),
-      answer: z.string().min(1),
-    })
-    .strict(),
-  z
-    .object({
-      kind: z.literal('listen-and-type'),
-      ...ExerciseBase,
-      audio: SpokenSchema,
-      accepted: z.array(z.string().min(1)).min(1),
-    })
-    .strict(),
-  z
-    .object({
-      kind: z.literal('speak-it'),
-      ...ExerciseBase,
-      target: SpokenSchema,
+      pairs: z.array(z.object({ left: LangTextSchema, right: LangTextSchema }).strict()).min(2),
     })
     .strict(),
   z
     .object({
       kind: z.literal('sort-categories'),
       ...ExerciseBase,
-      categories: z.array(z.object({ id: z.string(), label: SpokenSchema }).strict()).min(2),
-      cards: z.array(z.object({ text: SpokenSchema, categoryId: z.string() }).strict()).min(2),
+      categories: z.array(z.object({ id: z.string(), label: LangTextSchema }).strict()).min(2),
+      cards: z.array(z.object({ text: LangTextSchema, categoryId: z.string() }).strict()).min(2),
     })
     .strict(),
   z
@@ -215,7 +187,7 @@ const SlideBase = {
   /** English heading shown above the slide. */
   title: z.string().optional(),
   /** Optional German heading, spoken on tap. */
-  titleDe: SpokenSchema.optional(),
+  titleDe: LangTextSchema.optional(),
   intro: RichTextSchema.optional(),
   nativeTip: z.array(CalloutSchema).optional(),
   /** Author-facing notes; never rendered. */
@@ -229,9 +201,9 @@ const CoverSlide = z
   .object({
     type: z.literal('cover'),
     ...SlideBase,
-    kicker: SpokenSchema,
-    heading: SpokenSchema,
-    subtitle: SpokenSchema,
+    kicker: LangTextSchema,
+    heading: LangTextSchema,
+    subtitle: LangTextSchema,
     focus: z.array(z.object({ label: z.string(), icon: IconNameSchema }).strict()).min(1),
   })
   .strict();
@@ -263,13 +235,13 @@ const PhrasePairsSlide = z
         z
           .object({
             id: z.string(),
-            prompt: SpokenSchema,
-            promptEn: SpokenSchema,
+            prompt: LangTextSchema,
+            promptEn: LangTextSchema,
             register: RegisterSchema,
             response: z
               .object({
-                de: SpokenSchema,
-                en: SpokenSchema.optional(),
+                de: LangTextSchema,
+                en: LangTextSchema.optional(),
                 ...ProvenanceFields,
               })
               .strict()
@@ -295,9 +267,9 @@ const CountryExplorerSlide = z
             id: z.string(),
             /** flag-icons code, e.g. 'de', 'gb-eng' */
             flag: z.string().min(2),
-            de: SpokenSchema,
-            en: SpokenSchema,
-            example: SpokenSchema,
+            de: LangTextSchema,
+            en: LangTextSchema,
+            example: LangTextSchema,
             /** Countries with an article take "aus der" */
             withArticle: z.boolean().optional(),
           })
@@ -311,16 +283,16 @@ const LanguageChipsSlide = z
   .object({
     type: z.literal('language-chips'),
     ...SlideBase,
-    sentenceStart: SpokenSchema,
-    joiner: SpokenSchema,
+    sentenceStart: LangTextSchema,
+    joiner: LangTextSchema,
     items: z
       .array(
         z
           .object({
             id: z.string(),
-            de: SpokenSchema,
-            en: SpokenSchema,
-            example: SpokenSchema,
+            de: LangTextSchema,
+            en: LangTextSchema,
+            example: LangTextSchema,
             native: z
               .object({
                 text: z.string(),
@@ -345,7 +317,12 @@ const PronounExplorerSlide = z
     items: z
       .array(
         z
-          .object({ id: z.string(), de: SpokenSchema, en: SpokenSchema, example: SpokenSchema })
+          .object({
+            id: z.string(),
+            de: LangTextSchema,
+            en: LangTextSchema,
+            example: LangTextSchema,
+          })
           .strict(),
       )
       .min(1),
@@ -357,20 +334,20 @@ const ConjugationSlide = z
   .object({
     type: z.literal('conjugation'),
     ...SlideBase,
-    verb: SpokenSchema,
-    meaning: SpokenSchema,
+    verb: LangTextSchema,
+    meaning: LangTextSchema,
     irregular: z.boolean(),
     rows: z
       .array(
         z
           .object({
-            pronoun: SpokenSchema,
-            form: SpokenSchema,
+            pronoun: LangTextSchema,
+            form: LangTextSchema,
             stem: z.string(),
             ending: z.string(),
             stemChange: z.boolean().optional(),
-            example: SpokenSchema,
-            exampleEn: SpokenSchema.optional(),
+            example: LangTextSchema,
+            exampleEn: LangTextSchema.optional(),
           })
           .strict(),
       )
@@ -385,11 +362,11 @@ const RuleSlide = z
     type: z.literal('rule'),
     ...SlideBase,
     points: z.array(RichTextSchema).min(1),
-    examples: z.array(z.object({ de: SpokenSchema, en: SpokenSchema.optional() }).strict()),
+    examples: z.array(z.object({ de: LangTextSchema, en: LangTextSchema.optional() }).strict()),
     verbMachine: z
       .object({
-        verbs: z.array(z.object({ infinitive: SpokenSchema, meaning: SpokenSchema }).strict()),
-        endings: z.array(z.object({ pronoun: SpokenSchema, ending: z.string() }).strict()),
+        verbs: z.array(z.object({ infinitive: LangTextSchema, meaning: LangTextSchema }).strict()),
+        endings: z.array(z.object({ pronoun: LangTextSchema, ending: z.string() }).strict()),
       })
       .strict()
       .optional(),
@@ -405,10 +382,10 @@ const QuestionWordsSlide = z
       .array(
         z
           .object({
-            word: SpokenSchema,
-            meaning: SpokenSchema,
-            example: SpokenSchema,
-            exampleEn: SpokenSchema.optional(),
+            word: LangTextSchema,
+            meaning: LangTextSchema,
+            example: LangTextSchema,
+            exampleEn: LangTextSchema.optional(),
           })
           .strict(),
       )
@@ -421,7 +398,9 @@ const YesNoSlide = z
   .object({
     type: z.literal('yes-no-transformer'),
     ...SlideBase,
-    items: z.array(z.object({ statement: SpokenSchema, question: SpokenSchema }).strict()).min(1),
+    items: z
+      .array(z.object({ statement: LangTextSchema, question: LangTextSchema }).strict())
+      .min(1),
     answerTip: RichTextSchema,
     check: z.array(ExerciseItemSchema).optional(),
   })
@@ -432,7 +411,7 @@ const WordOrderSlide = z
     type: z.literal('word-order-visualizer'),
     ...SlideBase,
     rows: z
-      .array(z.object({ p1: SpokenSchema, verb: SpokenSchema, rest: SpokenSchema }).strict())
+      .array(z.object({ p1: LangTextSchema, verb: LangTextSchema, rest: LangTextSchema }).strict())
       .min(1),
     check: z.array(ExerciseItemSchema).optional(),
   })
@@ -442,7 +421,7 @@ const FormalInformalSlide = z
   .object({
     type: z.literal('formal-informal'),
     ...SlideBase,
-    pairs: z.array(z.object({ informal: SpokenSchema, formal: SpokenSchema }).strict()).min(1),
+    pairs: z.array(z.object({ informal: LangTextSchema, formal: LangTextSchema }).strict()).min(1),
     rules: z.array(RichTextSchema),
     sort: ExerciseItemSchema.optional(),
   })
@@ -457,7 +436,7 @@ const NumberGridSlide = z
         z
           .object({
             value: z.number().int(),
-            de: SpokenSchema,
+            de: LangTextSchema,
             /** Teaching note for irregular forms (origin: 'added'). */
             irregular: z
               .object({ note: RichTextSchema, ...ProvenanceFields })
@@ -476,8 +455,6 @@ const LetterSchema = z
     lower: z.string().min(1),
     /** Letter name as given in the source, displayed to the learner. */
     name: z.string().min(1),
-    /** Spoken letter name; ttsText carries the engine-friendly spelling. */
-    audio: SpokenSchema,
   })
   .strict();
 export type Letter = z.infer<typeof LetterSchema>;
@@ -495,7 +472,7 @@ const SpellingToolSlide = z
   .object({
     type: z.literal('spelling-tool'),
     ...SlideBase,
-    question: z.object({ de: SpokenSchema, en: SpokenSchema }).strict(),
+    question: z.object({ de: LangTextSchema, en: LangTextSchema }).strict(),
     related: z.array(VocabRowSchema).optional(),
     /** Name pre-filled as an example (taken from the lesson). */
     sampleName: z.string().min(1),
@@ -513,7 +490,7 @@ const SoundSpotlightSlide = z
             id: z.string(),
             sound: z.string(),
             spelling: z.string(),
-            examples: z.array(SpokenSchema).min(1),
+            examples: z.array(LangTextSchema).min(1),
             hint: z.string(),
             ...ProvenanceFields,
           })
@@ -534,15 +511,15 @@ const DialogueSlide = z
         z
           .object({
             speaker: z.string(),
-            de: SpokenSchema,
-            en: SpokenSchema.optional(),
+            de: LangTextSchema,
+            en: LangTextSchema.optional(),
             ...ProvenanceFields,
           })
           .strict(),
       )
       .min(1),
     glossary: z.array(VocabRowSchema).optional(),
-    summaryEn: SpokenSchema.optional(),
+    summaryEn: LangTextSchema.optional(),
   })
   .strict();
 
@@ -563,7 +540,16 @@ const RoleplaySlide = z
     register: RegisterSchema,
     setup: RichTextSchema,
     steps: z
-      .array(z.object({ instruction: z.string(), prompts: z.array(SpokenSchema).min(1) }).strict())
+      .array(
+        z
+          .object({
+            instruction: z.string(),
+            prompts: z.array(LangTextSchema).min(1),
+            /** The same step with formal Sie, for the "repeat using formal Sie" variant. */
+            formalPrompts: z.array(LangTextSchema).min(1).optional(),
+          })
+          .strict(),
+      )
       .min(1),
     variants: z.array(z.string()).optional(),
     extension: RichTextSchema.optional(),
@@ -649,8 +635,8 @@ export type Outcome = z.infer<typeof OutcomeSchema>;
 export const LessonSchema = z
   .object({
     id: z.string().regex(/^(a1|a2|b1|b2)-l(0[1-9]|1[0-2])$/),
-    title: SpokenSchema,
-    subtitle: SpokenSchema,
+    title: LangTextSchema,
+    subtitle: LangTextSchema,
     sections: z.array(SectionSchema).min(1),
     slides: z.array(SlideSchema).min(2),
     outcomes: z.array(OutcomeSchema).min(1),

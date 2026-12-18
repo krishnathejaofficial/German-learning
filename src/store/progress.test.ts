@@ -52,4 +52,21 @@ describe('progress store', () => {
     expect(migrated.streak).toEqual({ count: 0, lastDay: null });
     expect(migrateProgress(null, 0)).toEqual(emptyProgress());
   });
+
+  it('adds checklist ticks when migrating version 1 data', () => {
+    const v1 = { lessons: { 'a1-l01': { lastSlide: 2, visited: ['cover'], checks: { x: true } } } };
+    const migrated = migrateProgress(v1, 1);
+    expect(migrated.lessons['a1-l01']).toMatchObject({
+      lastSlide: 2,
+      checks: { x: true },
+      ticks: {},
+    });
+  });
+
+  it('stores and clears checklist ticks', () => {
+    useProgress.getState().setTick('a1-l01', 'tip-1', true);
+    expect(useProgress.getState().lessons['a1-l01']!.ticks).toEqual({ 'tip-1': true });
+    useProgress.getState().setTick('a1-l01', 'tip-1', false);
+    expect(useProgress.getState().lessons['a1-l01']!.ticks).toEqual({ 'tip-1': false });
+  });
 });

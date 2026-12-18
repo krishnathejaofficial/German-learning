@@ -1,42 +1,29 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronDown, MessageCircle } from 'lucide-react';
-import type { SlideOf, Spoken } from '../../content/schema/index.ts';
+import type { SlideOf } from '../../content/schema/index.ts';
 import type { SlideProps } from '../lesson-player/SlideRenderer.tsx';
 import { SlideFrame } from './SlideFrame.tsx';
 import { Badge } from '../../components/ui/Badge.tsx';
-import { ListenAll } from '../../components/speech/ListenAll.tsx';
-import { SpeakButton } from '../../components/speech/SpeakButton.tsx';
-import { Speakable } from '../../components/speech/Speakable.tsx';
+import { LangSpan } from '../../components/ui/LangSpan.tsx';
 
 export default function PhrasePairsSlide({ slide }: SlideProps<SlideOf<'phrase-pairs'>>) {
   const [open, setOpen] = useState<Set<string>>(new Set());
-  const [active, setActive] = useState(-1);
-  const rows: Spoken[][] = slide.items.map((it) => [
-    it.prompt,
-    it.promptEn,
-    ...(it.response ? [it.response.de] : []),
-  ]);
   return (
-    <SlideFrame slide={slide} actions={<ListenAll rows={rows} onRow={setActive} />}>
+    <SlideFrame slide={slide}>
       <ul className="grid gap-3 md:grid-cols-2">
-        {slide.items.map((it, i) => {
+        {slide.items.map((it) => {
           const isOpen = open.has(it.id);
           const panelId = `answer-${it.id}`;
           return (
             <li
               key={it.id}
-              className={`flex flex-col gap-2 rounded-2xl border bg-surface p-4 transition-colors ${
-                active === i ? 'border-accent shadow-[inset_4px_0_0_var(--accent)]' : 'border-line'
-              } ${it.register === 'formal' ? 'border-t-4 border-t-primary' : it.register === 'informal' ? 'border-t-4 border-t-success' : ''}`}
+              className={`flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4 ${it.register === 'formal' ? 'border-t-4 border-t-primary' : it.register === 'informal' ? 'border-t-4 border-t-success' : ''}`}
             >
               <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <SpeakButton item={it.prompt} size="sm" />
-                  <p className="de-text">
-                    <Speakable item={it.prompt} />
-                  </p>
-                </div>
+                <p className="de-text">
+                  <LangSpan item={it.prompt} />
+                </p>
                 {it.register !== 'neutral' && (
                   <Badge tone={it.register}>
                     {it.register === 'formal' ? 'Formal (Sie)' : 'Informal (du)'}
@@ -83,18 +70,15 @@ export default function PhrasePairsSlide({ slide }: SlideProps<SlideOf<'phrase-p
                         exit={{ height: 0, opacity: 0 }}
                         className="overflow-hidden"
                       >
-                        <div className="flex items-center gap-2 rounded-xl bg-surface-2 p-3">
-                          <SpeakButton item={it.response.de} size="sm" showSlow={false} />
-                          <div>
-                            <p className="text-lg font-bold">
-                              <Speakable item={it.response.de} />
+                        <div className="rounded-xl bg-surface-2 p-3">
+                          <p className="text-lg font-bold">
+                            <LangSpan item={it.response.de} />
+                          </p>
+                          {it.response.en && (
+                            <p className="text-sm text-muted" lang="en">
+                              {it.response.en.text}
                             </p>
-                            {it.response.en && (
-                              <p className="text-sm text-muted" lang="en">
-                                {it.response.en.text}
-                              </p>
-                            )}
-                          </div>
+                          )}
                         </div>
                       </motion.div>
                     )}

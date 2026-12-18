@@ -12,7 +12,6 @@ import { useProgress } from '../../store/progress.ts';
 import { formatDuration } from '../../utils/format.ts';
 import { ButtonLink } from '../../components/ui/Button.tsx';
 import { Ornament, SwirlBackground } from '../../components/ui/Ornament.tsx';
-import { SpeakButton } from '../../components/speech/SpeakButton.tsx';
 import { Celebration } from '../../features/lesson-player/Celebration.tsx';
 import { de } from '../../content/helpers.ts';
 
@@ -62,7 +61,6 @@ export default function CompletePage() {
           </h1>
           <p className="mt-2 flex items-center justify-center gap-2 text-lg text-muted">
             Lesson {meta.number} completed
-            <SpeakButton item={heading} size="sm" showSlow={false} />
           </p>
         </div>
         <Ornament className="w-full max-w-xs" />

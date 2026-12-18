@@ -1,19 +1,8 @@
 import { useState, type ReactNode } from 'react';
-import { Monitor, Moon, Play, Sun, TriangleAlert } from 'lucide-react';
-import {
-  useSettings,
-  type AccentPref,
-  type TextSize,
-  type ThemePref,
-} from '../../store/settings.ts';
+import { Monitor, Moon, Sun } from 'lucide-react';
+import { useSettings, type TextSize, type ThemePref } from '../../store/settings.ts';
 import { useProgress } from '../../store/progress.ts';
-import { speak, useVoiceAvailability } from '../../services/speech/player.ts';
-import { de, en } from '../../content/helpers.ts';
 import { Button } from '../../components/ui/Button.tsx';
-
-// Test phrases taken from Lesson 1 (formal dialogue and cover).
-const TEST_DE = de('Guten Tag! Ich heiße Anjali. Wie heißen Sie?');
-const TEST_EN = en('Hello! / Good day!');
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -63,13 +52,9 @@ function Radio<T extends string>({
   );
 }
 
-const selectCls =
-  'min-h-11 w-full rounded-xl border-2 border-line-strong bg-surface px-3 font-bold sm:w-auto sm:min-w-80';
-
 export default function SettingsPage() {
   const s = useSettings();
   const resetAll = useProgress((p) => p.resetAll);
-  const { ready, supported, german, english } = useVoiceAvailability();
   const [confirmReset, setConfirmReset] = useState(false);
 
   return (
@@ -107,87 +92,6 @@ export default function SettingsPage() {
           Reduce motion
           <span className="font-normal text-muted">(your device setting is always respected)</span>
         </label>
-      </Section>
-
-      <Section title="Voice and audio">
-        {!supported && (
-          <p className="flex items-center gap-2 rounded-xl bg-accent-soft p-3 text-on-accent-soft">
-            <TriangleAlert className="h-5 w-5" aria-hidden="true" /> This browser cannot read text
-            aloud.
-          </p>
-        )}
-        <Radio<'normal' | 'slow'>
-          legend="Default speed"
-          value={s.slowByDefault ? 'slow' : 'normal'}
-          onChange={(v) => s.set({ slowByDefault: v === 'slow' })}
-          options={[
-            { value: 'normal', label: 'Normal' },
-            { value: 'slow', label: 'Slow' },
-          ]}
-        />
-        <div className="flex flex-col gap-2">
-          <label htmlFor="voice-de" className="font-bold">
-            German voice
-          </label>
-          <div className="flex flex-wrap items-center gap-2">
-            <select
-              id="voice-de"
-              className={selectCls}
-              value={s.voiceDe ?? ''}
-              onChange={(e) => s.set({ voiceDe: e.target.value || null })}
-            >
-              <option value="">Automatic (best available)</option>
-              {german.map((v) => (
-                <option key={v.id} value={v.id}>
-                  {v.name} ({v.lang})
-                </option>
-              ))}
-            </select>
-            <Button variant="secondary" onClick={() => void speak(TEST_DE, { key: 'test-de' })}>
-              <Play className="h-4 w-4" aria-hidden="true" /> Test voice
-            </Button>
-          </div>
-          {ready && supported && german.length === 0 && (
-            <p className="text-sm text-muted">
-              No German voice is installed on this device. See the notice at the top of the page for
-              help.
-            </p>
-          )}
-        </div>
-        <Radio<AccentPref>
-          legend="English accent"
-          value={s.accent}
-          onChange={(accent) => s.set({ accent, voiceEn: null })}
-          options={[
-            { value: 'auto', label: 'Best available' },
-            { value: 'en-GB', label: 'UK' },
-            { value: 'en-US', label: 'US' },
-            { value: 'en-IN', label: 'Indian' },
-          ]}
-        />
-        <div className="flex flex-col gap-2">
-          <label htmlFor="voice-en" className="font-bold">
-            English voice
-          </label>
-          <div className="flex flex-wrap items-center gap-2">
-            <select
-              id="voice-en"
-              className={selectCls}
-              value={s.voiceEn ?? ''}
-              onChange={(e) => s.set({ voiceEn: e.target.value || null })}
-            >
-              <option value="">Automatic (best available)</option>
-              {english.map((v) => (
-                <option key={v.id} value={v.id}>
-                  {v.name} ({v.lang})
-                </option>
-              ))}
-            </select>
-            <Button variant="secondary" onClick={() => void speak(TEST_EN, { key: 'test-en' })}>
-              <Play className="h-4 w-4" aria-hidden="true" /> Test voice
-            </Button>
-          </div>
-        </div>
       </Section>
 
       <Section title="Progress">

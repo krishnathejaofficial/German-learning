@@ -22,7 +22,7 @@ export default function HomePage() {
         >
           <h1 className="text-4xl font-semibold sm:text-5xl">Choose your level</h1>
           <p className="mx-auto mt-3 max-w-xl text-lg text-muted">
-            Twelve lessons per level, one concept at a time, with audio for every word.
+            Twelve lessons per level, one concept at a time.
           </p>
           <Ornament className="mx-auto mt-6 max-w-xs" />
         </motion.div>

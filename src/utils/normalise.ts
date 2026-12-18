@@ -1,4 +1,4 @@
-/** Text normalisation for forgiving answer checks and speech-recognition scoring. */
+/** Text normalisation for forgiving answer checks. */
 
 /** Lowercase, trim, collapse spaces, strip punctuation (keeps umlauts and ß). */
 export function normalise(input: string): string {

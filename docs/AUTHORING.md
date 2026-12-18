@@ -29,21 +29,19 @@ Every lesson is a single TypeScript data file. Adding a lesson never requires a 
 | Field               | Meaning                                                                                                                                                                                          |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `id`                | `<level>-lNN`, for example `a1-l02`                                                                                                                                                              |
-| `title`, `subtitle` | `Spoken`. The title is German and the subtitle is English.                                                                                                                                       |
+| `title`, `subtitle` | `LangText`. The title is German and the subtitle is English.                                                                                                                                     |
 | `sections`          | `{ id, title, icon }[]`, shown as the section stepper. Every section must have at least one slide.                                                                                               |
 | `slides`            | Ordered. Each slide has a `type`, a unique `id`, a `sectionId`, and the optional `title`, `titleDe`, `intro`, `nativeTip`, `notes` and `sourceSlides`. The last slide must be `lesson-complete`. |
-| `outcomes`          | Shown on the outcomes slide, and in Phase 3 as the self-check                                                                                                                                    |
+| `outcomes`          | Shown on the outcomes slide, and mapped to self-check statements                                                                                                                                 |
 | `vocabulary`        | A flat word bank, used for review and the completion stats                                                                                                                                       |
 
 ### Language tagging (critical)
 
-The voice system speaks each item in its own language, so every text that can be spoken carries one:
+Every piece of learning text carries its language, so it renders with the right `lang` attribute (screen readers, hyphenation, fonts):
 
 ```ts
 de('Guten Tag!'); // { text: 'Guten Tag!', lang: 'de' }
 en('Good day!'); // { text: 'Good day!', lang: 'en' }
-de('Ich heiße …', { ttsText: 'Ich heiße' }); // engine reads ttsText, screen shows text
-de('Hallo!', { audioSrc: '/audio/de/abc.mp3' }); // a recording wins over text-to-speech
 rich('Countries with ', de('die'), ' take ', de('aus der'), '.'); // mixed-language line
 ```
 
@@ -65,22 +63,23 @@ rich('Countries with ', de('die'), ' take ', de('aus der'), '.'); // mixed-langu
 
 Renderers that exist today are marked "built". The other types validate, but show a "being prepared" placeholder until their phase.
 
-| Type                                                                                                                                                                         | Status  | Key fields                                                                       |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------- |
-| `cover`                                                                                                                                                                      | built   | `kicker`, `heading`, `subtitle`, `focus[]`                                       |
-| `outcomes`                                                                                                                                                                   | built   | `lead` (uses `lesson.outcomes`)                                                  |
-| `vocab-set`                                                                                                                                                                  | built   | `items: VocabRow[]`, optional `scenario` (multiple-choice)                       |
-| `phrase-pairs`                                                                                                                                                               | built   | `items[]: { prompt, promptEn, register, response?, usage? }`                     |
-| `country-explorer`                                                                                                                                                           | built   | `pattern`, `items[]: { flag, de, en, example, withArticle? }`                    |
-| `language-chips`                                                                                                                                                             | built   | `sentenceStart`, `joiner`, `items[]` (optional `native` script label), `related` |
-| `number-grid`                                                                                                                                                                | built   | `items[]: { value, de, irregular?: { note } }`                                   |
-| `alphabet-explorer`                                                                                                                                                          | built   | `letters[]` (26), `special[]`. A letter is `{ upper, lower, name, audio }`.      |
-| `spelling-tool`                                                                                                                                                              | built   | `question`, `sampleName`, `related` (uses the lesson's alphabet slide)           |
-| `lesson-complete`                                                                                                                                                            | built   | `message`                                                                        |
-| `pronoun-explorer`, `conjugation`, `rule`, `question-words`, `yes-no-transformer`, `word-order-visualizer`, `formal-informal`, `sound-spotlight`, `dialogue`, `exercise-set` | Phase 2 | see schema                                                                       |
-| `roleplay`, `study-tips`, `self-check`                                                                                                                                       | Phase 3 | see schema                                                                       |
+| Type                                                                                                                                                      | Status    | Key fields                                                                       |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | -------------------------------------------------------------------------------- |
+| `cover`                                                                                                                                                   | built     | `kicker`, `heading`, `subtitle`, `focus[]`                                       |
+| `outcomes`                                                                                                                                                | built     | `lead` (uses `lesson.outcomes`)                                                  |
+| `vocab-set`                                                                                                                                               | built     | `items: VocabRow[]`, optional `scenario` (multiple-choice)                       |
+| `phrase-pairs`                                                                                                                                            | built     | `items[]: { prompt, promptEn, register, response?, usage? }`                     |
+| `country-explorer`                                                                                                                                        | built     | `pattern`, `items[]: { flag, de, en, example, withArticle? }`                    |
+| `language-chips`                                                                                                                                          | built     | `sentenceStart`, `joiner`, `items[]` (optional `native` script label), `related` |
+| `number-grid`                                                                                                                                             | built     | `items[]: { value, de, irregular?: { note } }`                                   |
+| `alphabet-explorer`                                                                                                                                       | built     | `letters[]` (26), `special[]`. A letter is `{ upper, lower, name }`.             |
+| `spelling-tool`                                                                                                                                           | built     | `question`, `sampleName`, `related` (uses the lesson's alphabet slide)           |
+| `lesson-complete`                                                                                                                                         | built     | `message`                                                                        |
+| `pronoun-explorer`, `conjugation`, `rule`, `question-words`, `yes-no-transformer`, `word-order-visualizer`, `formal-informal`, `dialogue`, `exercise-set` | built     | see schema; grammar slides take an optional `check[]` (quick check)              |
+| `roleplay`, `study-tips`, `self-check`                                                                                                                    | built     | see schema; roleplay steps take optional `formalPrompts[]`                       |
+| `sound-spotlight`                                                                                                                                         | not built | needs audio, which the client removed                                            |
 
-The exercise items (`fill-blank`, `multiple-choice`, `reorder-words`, `match-pairs`, `listen-and-pick`, `listen-and-type`, `speak-it`, `sort-categories`, `true-false`) are also in the schema, so micro-checks can be written now.
+Exercise items (`fill-blank`, `multiple-choice`, `reorder-words`, `match-pairs`, `sort-categories`, `true-false`) all have renderers. Typed answers (`fill-blank`, `reorder-words`) accept `accepted[]` alternatives; "ss" for ß and "ae/oe/ue" for umlauts count as correct with a spelling note, and a missing umlaut counts as "Almost". For `fill-blank`, the full sentence (`fullAnswer`) is accepted too.
 
 ## Worked example: one vocabulary slide
 
@@ -114,12 +113,3 @@ nativeTip: [
   },
 ];
 ```
-
-## Audio recordings later
-
-`npm run audio:manifest` writes `public/audio/manifest.json`. It lists every spoken item that has no `audioSrc`, each with a stable file name such as `/audio/de/3f2a9c1b7d4e.mp3`. To use recordings:
-
-1. Record or generate the files under those names.
-2. Set `audioSrc` on the items.
-
-No component changes are needed.
