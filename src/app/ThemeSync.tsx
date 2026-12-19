@@ -19,7 +19,7 @@ function useSystemDark() {
 /** Applies theme, text size and reduce-motion settings to <html> and to Motion. */
 export function ThemeSync({ children }: { children: ReactNode }) {
   const theme = useSettings((s) => s.theme);
-  const textSize = useSettings((s) => s.textSize);
+  const textScale = useSettings((s) => s.textScale);
   const reduceMotion = useSettings((s) => s.reduceMotion);
   const systemDark = useSystemDark();
   const resolved = theme === 'system' ? (systemDark ? 'dark' : 'light') : theme;
@@ -27,12 +27,12 @@ export function ThemeSync({ children }: { children: ReactNode }) {
   useEffect(() => {
     const el = document.documentElement;
     el.dataset.theme = resolved;
-    el.dataset.textSize = textSize;
+    el.style.setProperty('--zoom', String(textScale / 100));
     el.dataset.reduceMotion = String(reduceMotion);
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', resolved === 'dark' ? '#071634' : '#FBF8F0');
-  }, [resolved, textSize, reduceMotion]);
+  }, [resolved, textScale, reduceMotion]);
 
   return <MotionConfig reducedMotion={reduceMotion ? 'always' : 'user'}>{children}</MotionConfig>;
 }

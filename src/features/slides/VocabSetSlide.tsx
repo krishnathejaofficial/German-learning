@@ -60,7 +60,7 @@ function Flashcards({ items }: { items: VocabRow[] }) {
   };
   return (
     <div className="flex flex-col items-center gap-4" data-no-swipe>
-      <div className="relative w-full max-w-md [perspective:1200px]">
+      <div className="relative w-full max-w-md [perspective:1200px] lg:max-w-[min(60rem,85%)]">
         <AnimatePresence mode="wait" initial={false}>
           <motion.button
             key={`${card.id}-${flipped}`}
@@ -75,7 +75,7 @@ function Flashcards({ items }: { items: VocabRow[] }) {
             animate={{ rotateY: 0, opacity: 1 }}
             exit={{ rotateY: 90, opacity: 0 }}
             transition={{ duration: 0.18 }}
-            className={`flex min-h-56 w-full flex-col items-center justify-center gap-3 rounded-3xl border-2 p-8 text-center shadow-[var(--shadow)] ${
+            className={`flex min-h-56 w-full flex-col items-center justify-center gap-4 rounded-3xl border-2 p-8 text-center shadow-[var(--shadow)] lg:min-h-[58cqh] lg:gap-6 lg:p-12 ${
               flipped ? 'border-en bg-en-soft text-fg' : 'border-de bg-de-soft text-fg'
             }`}
           >
@@ -84,14 +84,26 @@ function Flashcards({ items }: { items: VocabRow[] }) {
               lang={flipped ? 'en' : 'de'}
               className={
                 flipped
-                  ? 'text-3xl font-bold text-en'
-                  : 'font-serif text-4xl font-extrabold text-de'
+                  ? 'text-3xl font-bold text-en lg:text-6xl'
+                  : 'font-serif text-4xl font-extrabold text-de lg:text-7xl'
               }
             >
               {flipped ? card.en.text : card.de.text}
             </span>
             {!flipped && <Tags tags={card.tags} />}
-            <span className="text-sm text-muted">Tap to flip</span>
+            {flipped && card.example?.de && (
+              <span className="flex flex-col gap-1 rounded-2xl bg-surface px-5 py-3">
+                <span lang="de" className="text-xl font-bold text-ex lg:text-3xl">
+                  {card.example.de.text}
+                </span>
+                {card.example.en && (
+                  <span lang="en" className="text-base text-en lg:text-xl">
+                    {card.example.en.text}
+                  </span>
+                )}
+              </span>
+            )}
+            <span className="text-sm text-muted lg:text-base">Tap to flip</span>
           </motion.button>
         </AnimatePresence>
       </div>

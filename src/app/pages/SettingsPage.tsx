@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Monitor, Moon, Sun } from 'lucide-react';
-import { useSettings, type TextSize, type ThemePref } from '../../store/settings.ts';
+import { useSettings, type ThemePref } from '../../store/settings.ts';
+import { TextScaleSlider } from '../../features/lesson-player/TextScaleControl.tsx';
 import { useProgress } from '../../store/progress.ts';
 import { Button } from '../../components/ui/Button.tsx';
 
@@ -72,16 +73,7 @@ export default function SettingsPage() {
             { value: 'dark', label: 'Dark', icon: Moon },
           ]}
         />
-        <Radio<TextSize>
-          legend="Text size"
-          value={s.textSize}
-          onChange={(textSize) => s.set({ textSize })}
-          options={[
-            { value: 'md', label: 'Standard' },
-            { value: 'lg', label: 'Large' },
-            { value: 'xl', label: 'Extra large' },
-          ]}
-        />
+        <TextScaleSlider />
         <label className="flex min-h-11 items-center gap-3 font-bold">
           <input
             type="checkbox"

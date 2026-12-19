@@ -14,14 +14,21 @@ describe('migrateSettings', () => {
       textSize: 'lg',
       dismissedNoGermanVoice: true,
     };
-    expect(migrateSettings(v1)).toEqual({ theme: 'dark', reduceMotion: true, textSize: 'lg' });
+    expect(migrateSettings(v1)).toEqual({ theme: 'dark', reduceMotion: true, textScale: 112 });
   });
 
   it('falls back to defaults for missing data', () => {
     expect(migrateSettings(undefined)).toEqual({
       theme: 'system',
       reduceMotion: false,
-      textSize: 'md',
+      textScale: 100,
     });
+  });
+
+  it('keeps a version 3 text size inside 50-200%', () => {
+    expect(migrateSettings({ textScale: 150 }).textScale).toBe(150);
+    expect(migrateSettings({ textScale: 20 }).textScale).toBe(50);
+    expect(migrateSettings({ textScale: 900 }).textScale).toBe(200);
+    expect(migrateSettings({ textSize: 'xl' }).textScale).toBe(125);
   });
 });

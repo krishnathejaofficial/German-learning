@@ -2,12 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, CircleCheck, Maximize, Minimize, PenTool } from 'lucide-react';
+import { TextScaleControl } from './TextScaleControl.tsx';
 import type { Lesson, LessonMeta } from '../../content/schema/index.ts';
 import { getLevel } from '../../content/registry.ts';
 import { useProgress } from '../../store/progress.ts';
 import { Button } from '../../components/ui/Button.tsx';
 import { Icon } from '../../components/ui/Icon.tsx';
-import { SlideRenderer } from './SlideRenderer.tsx';
+import { preloadSlideRenderers, SlideRenderer } from './SlideRenderer.tsx';
 import { useSwipe } from './useSwipe.ts';
 import { Whiteboard } from './Whiteboard.tsx';
 
@@ -52,6 +53,12 @@ export function LessonPlayer({
   const toggleFullscreen = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen();
     else void root.current?.requestFullscreen?.();
+  }, []);
+
+  // Fetch every slide type's code in the background so slide changes never wait.
+  useEffect(() => {
+    const id = window.setTimeout(preloadSlideRenderers, 300);
+    return () => window.clearTimeout(id);
   }, []);
 
   useEffect(() => {
@@ -223,17 +230,23 @@ export function LessonPlayer({
               variants={{
                 enter: (d: number) => ({ opacity: 0, x: d * 48 }),
                 center: { opacity: 1, x: 0 },
-                exit: (d: number) => ({ opacity: 0, x: d * -48 }),
+                exit: (d: number) => ({
+                  opacity: 0,
+                  x: d * -24,
+                  transition: { duration: 0.1 },
+                }),
               }}
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="mx-auto w-full max-w-4xl lg:max-w-none"
               data-testid="slide"
               data-slide-id={slide.id}
             >
-              <SlideRenderer slide={slide} lesson={lesson} onNext={next} goTo={goToSlide} />
+              <div className="slide-zoom">
+                <SlideRenderer slide={slide} lesson={lesson} onNext={next} goTo={goToSlide} />
+              </div>
             </motion.div>
           </AnimatePresence>
         </div>
@@ -272,6 +285,7 @@ export function LessonPlayer({
               {index + 1} of {total}
             </span>
           </div>
+          <TextScaleControl />
           <Button
             variant="secondary"
             onClick={() => setBoard(true)}

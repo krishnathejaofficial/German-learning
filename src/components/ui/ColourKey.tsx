@@ -5,7 +5,7 @@ import { Flag } from './Flag.tsx';
  * The course colour key. Every coloured role also carries a label and a flag or icon,
  * so colour is never the only signal.
  *   German  = blue   + German flag
- *   English = teal   + UK flag
+ *   English = green  + UK flag
  *   Example = violet + quote mark
  * Grammar roles (inside German sentences):
  *   Pronoun = pink + person icon, Verb = orange-red + bolt icon, Question word = amber + ? icon
@@ -60,12 +60,24 @@ export function ColumnHeads({
 }) {
   return (
     <>
-      <div className={`hidden gap-2 px-2 md:grid ${grid}`}>
-        {columns.map((c) => (
-          <span key={c}>
-            <KeyChip kind={c} />
-          </span>
-        ))}
+      {/* Same frame as a row (1px border + p-2), so every heading sits exactly over its column. */}
+      <div className={`hidden gap-2 rounded-2xl border border-transparent px-2 md:grid ${grid}`}>
+        {columns.map((c) => {
+          const k = KEY[c];
+          return (
+            <span
+              key={c}
+              className={`flex items-center justify-center gap-2 rounded-xl border-b-4 border-current px-3 py-2.5 text-lg font-bold ${k.cls}`}
+            >
+              {k.flag ? (
+                <Flag code={k.flag} className="h-4" />
+              ) : (
+                k.icon && <k.icon className="h-4 w-4" aria-hidden="true" />
+              )}
+              {k.label}
+            </span>
+          );
+        })}
       </div>
       <p className="flex flex-wrap items-center gap-2 md:hidden">
         <span className="text-sm text-muted">Colour key:</span>

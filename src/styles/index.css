@@ -20,11 +20,13 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  html[data-text-size='lg'] {
-    font-size: 112.5%;
+  /* --zoom is the slide text size setting (0.5 to 2), set on <html> by ThemeSync. */
+  html {
+    --zoom: 1;
   }
-  html[data-text-size='xl'] {
-    font-size: 125%;
+  /* Present mode: text grows with the projector's height (1080p gives about 115%). */
+  html:has(.player:fullscreen) {
+    font-size: clamp(16px, 1.7vh, 22px);
   }
   body {
     min-height: 100dvh;
@@ -171,4 +173,9 @@ html[data-reduce-motion='true'] *::after {
 .player:fullscreen {
   height: 100vh;
   background: var(--bg);
+}
+
+/* Slide text size: scales only the slide content, so the menus and buttons keep their size. */
+.slide-zoom {
+  zoom: var(--zoom);
 }

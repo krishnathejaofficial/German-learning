@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from 'react';
+import { lazy, Suspense, type ComponentType } from 'react';
 import type { Lesson, Slide, SlideType } from '../../content/schema/index.ts';
 import { PendingSlide } from '../slides/PendingSlide.tsx';
 
@@ -12,38 +12,66 @@ export interface SlideProps<S extends Slide = Slide> {
 
 // One lazily loaded component per slide type. Types without a renderer yet fall back to
 // PendingSlide, so content written ahead of the UI never crashes the player.
-type AnySlideComponent = LazyExoticComponent<ComponentType<SlideProps<never>>>;
-const RENDERERS: Partial<Record<SlideType, AnySlideComponent>> = {
-  cover: lazy(() => import('../slides/CoverSlide.tsx')),
-  outcomes: lazy(() => import('../slides/OutcomesSlide.tsx')),
-  'vocab-set': lazy(() => import('../slides/VocabSetSlide.tsx')),
-  'phrase-pairs': lazy(() => import('../slides/PhrasePairsSlide.tsx')),
-  'country-explorer': lazy(() => import('../slides/CountryExplorerSlide.tsx')),
-  'language-chips': lazy(() => import('../slides/LanguageChipsSlide.tsx')),
-  'number-grid': lazy(() => import('../numbers/NumberGridSlide.tsx')),
-  'alphabet-explorer': lazy(() => import('../alphabet/AlphabetSlide.tsx')),
-  'spelling-tool': lazy(() => import('../alphabet/SpellingToolSlide.tsx')),
-  'pronoun-explorer': lazy(() => import('../grammar/PronounExplorerSlide.tsx')),
-  conjugation: lazy(() => import('../grammar/ConjugationSlide.tsx')),
-  rule: lazy(() => import('../grammar/RuleSlide.tsx')),
-  'question-words': lazy(() => import('../grammar/QuestionWordsSlide.tsx')),
-  'yes-no-transformer': lazy(() => import('../grammar/YesNoSlide.tsx')),
-  'word-order-visualizer': lazy(() => import('../grammar/WordOrderSlide.tsx')),
-  'formal-informal': lazy(() => import('../grammar/FormalInformalSlide.tsx')),
-  dialogue: lazy(() => import('../dialogue/DialogueSlide.tsx')),
-  'exercise-set': lazy(() => import('../exercises/ExerciseSetSlide.tsx')),
-  roleplay: lazy(() => import('../speaking/RoleplaySlide.tsx')),
-  'study-tips': lazy(() => import('../review/StudyTipsSlide.tsx')),
-  'self-check': lazy(() => import('../review/SelfCheckSlide.tsx')),
-  'lesson-complete': lazy(() => import('../slides/LessonCompleteSlide.tsx')),
+// Each renderer can be preloaded: the player loads them all in the background when a lesson
+// opens, so moving to a new slide type never waits for the network.
+type AnySlideComponent = ComponentType<SlideProps<never>>;
+type Loader = () => Promise<{ default: AnySlideComponent }>;
+interface Renderer {
+  Component: AnySlideComponent;
+  preload: () => Promise<unknown>;
+}
+
+function preloadable(load: Loader): Renderer {
+  let loaded: AnySlideComponent | undefined;
+  const preload = () =>
+    load().then((m) => {
+      loaded = m.default;
+      return m;
+    });
+  const Lazy = lazy(preload);
+  function Component(props: SlideProps<never>) {
+    const Ready = loaded;
+    return Ready ? <Ready {...props} /> : <Lazy {...props} />;
+  }
+  return { Component, preload };
+}
+
+const RENDERERS: Partial<Record<SlideType, Renderer>> = {
+  cover: preloadable(() => import('../slides/CoverSlide.tsx')),
+  outcomes: preloadable(() => import('../slides/OutcomesSlide.tsx')),
+  'vocab-set': preloadable(() => import('../slides/VocabSetSlide.tsx')),
+  'phrase-pairs': preloadable(() => import('../slides/PhrasePairsSlide.tsx')),
+  'country-explorer': preloadable(() => import('../slides/CountryExplorerSlide.tsx')),
+  'language-chips': preloadable(() => import('../slides/LanguageChipsSlide.tsx')),
+  'number-grid': preloadable(() => import('../numbers/NumberGridSlide.tsx')),
+  'alphabet-explorer': preloadable(() => import('../alphabet/AlphabetSlide.tsx')),
+  'spelling-tool': preloadable(() => import('../alphabet/SpellingToolSlide.tsx')),
+  'pronoun-explorer': preloadable(() => import('../grammar/PronounExplorerSlide.tsx')),
+  conjugation: preloadable(() => import('../grammar/ConjugationSlide.tsx')),
+  rule: preloadable(() => import('../grammar/RuleSlide.tsx')),
+  'question-words': preloadable(() => import('../grammar/QuestionWordsSlide.tsx')),
+  'yes-no-transformer': preloadable(() => import('../grammar/YesNoSlide.tsx')),
+  'word-order-visualizer': preloadable(() => import('../grammar/WordOrderSlide.tsx')),
+  'formal-informal': preloadable(() => import('../grammar/FormalInformalSlide.tsx')),
+  dialogue: preloadable(() => import('../dialogue/DialogueSlide.tsx')),
+  'exercise-set': preloadable(() => import('../exercises/ExerciseSetSlide.tsx')),
+  roleplay: preloadable(() => import('../speaking/RoleplaySlide.tsx')),
+  'study-tips': preloadable(() => import('../review/StudyTipsSlide.tsx')),
+  'self-check': preloadable(() => import('../review/SelfCheckSlide.tsx')),
+  'lesson-complete': preloadable(() => import('../slides/LessonCompleteSlide.tsx')),
 };
+
+/** Load every slide renderer in the background (failures are retried on demand). */
+export function preloadSlideRenderers(): void {
+  for (const r of Object.values(RENDERERS)) void r.preload().catch(() => undefined);
+}
 
 export function hasRenderer(type: SlideType): boolean {
   return type in RENDERERS;
 }
 
 export function SlideRenderer({ slide, lesson, onNext, goTo }: SlideProps) {
-  const C = RENDERERS[slide.type] as ComponentType<SlideProps> | undefined;
+  const C = RENDERERS[slide.type]?.Component as ComponentType<SlideProps> | undefined;
   return (
     <Suspense
       fallback={

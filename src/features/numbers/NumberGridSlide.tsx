@@ -174,10 +174,10 @@ function Quiz({ items, lessonId }: { items: Item[]; lessonId: string }) {
         Question {q + 1} of {ROUND} · Score {score}
       </p>
       <p className="text-lg font-bold">Which number is this?</p>
-      <p className="font-serif text-4xl font-extrabold text-de" lang="de">
+      <p className="font-serif text-4xl font-extrabold text-de lg:text-7xl" lang="de">
         {target!.de.text}
       </p>
-      <ul className="grid w-full max-w-md grid-cols-2 gap-3 sm:grid-cols-4">
+      <ul className="grid w-full max-w-md grid-cols-2 gap-3 sm:grid-cols-4 lg:max-w-4xl lg:gap-5">
         {options.map((v) => {
           const isPicked = picked === v;
           const isAnswer = picked !== null && v === target!.value;
@@ -187,7 +187,7 @@ function Quiz({ items, lessonId }: { items: Item[]; lessonId: string }) {
                 type="button"
                 onClick={() => pick(v)}
                 disabled={picked !== null}
-                className={`flex h-16 w-full items-center justify-center gap-1 rounded-2xl border-2 font-serif text-3xl font-bold transition ${
+                className={`flex h-16 w-full items-center justify-center gap-1 rounded-2xl border-2 font-serif text-3xl font-bold transition lg:h-28 lg:text-5xl ${
                   isAnswer
                     ? 'border-success bg-success-soft text-success'
                     : isPicked
