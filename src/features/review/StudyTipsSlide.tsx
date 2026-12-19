@@ -1,6 +1,7 @@
 import type { SlideOf } from '../../content/schema/index.ts';
 import type { SlideProps } from '../lesson-player/SlideRenderer.tsx';
 import { SlideFrame } from '../slides/SlideFrame.tsx';
+import { TeacherNoteButton } from './TeacherNote.tsx';
 import { useProgress } from '../../store/progress.ts';
 import { Checklist } from './Checklist.tsx';
 
@@ -9,7 +10,7 @@ export default function StudyTipsSlide({ slide, lesson }: SlideProps<SlideOf<'st
   const ticks = useProgress((s) => s.lessons[lesson.id]?.ticks);
   const done = slide.tips.filter((t) => ticks?.[t.id]).length;
   return (
-    <SlideFrame slide={slide}>
+    <SlideFrame slide={slide} actions={<TeacherNoteButton lesson={lesson} />}>
       <p className="text-sm font-bold text-muted" aria-live="polite">
         {done} of {slide.tips.length} done
       </p>

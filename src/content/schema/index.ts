@@ -632,6 +632,26 @@ export const OutcomeSchema = z
   .strict();
 export type Outcome = z.infer<typeof OutcomeSchema>;
 
+/**
+ * The PPT's closing "Teacher's note and reference" slide, shown to the teacher from the Review
+ * slides behind a button (never as a lesson slide). Publisher names are removed (rule 5).
+ */
+export const TeacherNoteSchema = z
+  .object({
+    title: z.string().min(1),
+    sourceSlide: z.number().int().positive(),
+    intro: RichTextSchema,
+    areas: z
+      .array(
+        z.object({ label: z.string().min(1), items: z.array(z.string().min(1)).min(1) }).strict(),
+      )
+      .min(1),
+    notes: z.array(RichTextSchema),
+    ...ProvenanceFields,
+  })
+  .strict();
+export type TeacherNote = z.infer<typeof TeacherNoteSchema>;
+
 export const LessonSchema = z
   .object({
     id: z.string().regex(/^(a1|a2|b1|b2)-l(0[1-9]|1[0-2])$/),
@@ -641,6 +661,7 @@ export const LessonSchema = z
     slides: z.array(SlideSchema).min(2),
     outcomes: z.array(OutcomeSchema).min(1),
     vocabulary: z.array(VocabRowSchema),
+    teacherNote: TeacherNoteSchema.optional(),
   })
   .strict()
   .superRefine((lesson, ctx) => {

@@ -1,10 +1,11 @@
 import type { SlideOf } from '../../content/schema/index.ts';
 import type { SlideProps } from '../lesson-player/SlideRenderer.tsx';
 import { SlideFrame } from '../slides/SlideFrame.tsx';
-import { LangSpan } from '../../components/ui/LangSpan.tsx';
 import { RichText } from '../../components/ui/RichText.tsx';
 import { Badge } from '../../components/ui/Badge.tsx';
 import { ExerciseItemView } from '../exercises/ExerciseItemView.tsx';
+import { KeyLegend } from '../../components/ui/ColourKey.tsx';
+import { MarkedSentence, verbOf } from '../../components/ui/MarkedSentence.tsx';
 
 /** du and Sie side by side, the rules, and a "who would you use this with?" sort. */
 export default function FormalInformalSlide({
@@ -13,13 +14,14 @@ export default function FormalInformalSlide({
 }: SlideProps<SlideOf<'formal-informal'>>) {
   return (
     <SlideFrame slide={slide}>
+      <KeyLegend kinds={['pronoun', 'verb']} labels={{ pronoun: 'du / Sie' }} />
       <div className="grid gap-3 md:grid-cols-2">
         {(['informal', 'formal'] as const).map((reg) => (
           <section
             key={reg}
             aria-label={reg === 'informal' ? 'Informal (du)' : 'Formal (Sie)'}
-            className={`rounded-2xl border border-line border-t-4 bg-surface p-4 ${
-              reg === 'formal' ? 'border-t-primary' : 'border-t-success'
+            className={`rounded-2xl border border-line border-t-4 p-4 ${
+              reg === 'formal' ? 'border-t-de bg-de-soft' : 'border-t-en bg-en-soft'
             }`}
           >
             <p className="mb-3">
@@ -27,8 +29,14 @@ export default function FormalInformalSlide({
             </p>
             <ul className="flex flex-col gap-2">
               {slide.pairs.map((p, i) => (
-                <li key={i} className="de-text">
-                  <LangSpan item={p[reg]} />
+                <li key={i} className="de-text font-medium text-de">
+                  <MarkedSentence
+                    text={p[reg].text}
+                    marks={[
+                      { words: [reg === 'formal' ? 'Sie' : 'du'], kind: 'pronoun' },
+                      { words: [verbOf(p[reg].text)], kind: 'verb' },
+                    ]}
+                  />
                 </li>
               ))}
             </ul>
@@ -39,7 +47,7 @@ export default function FormalInformalSlide({
         {slide.rules.map((r, i) => (
           <li key={i} className="flex gap-3 rounded-xl bg-surface-2 p-3">
             <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-            <RichText value={r} />
+            <RichText value={r} highlight />
           </li>
         ))}
       </ul>

@@ -49,6 +49,18 @@ rich('Countries with ', de('die'), ' take ', de('aus der'), '.'); // mixed-langu
 - Plain strings are allowed only for English UI labels and for English-only usage notes (`example.usage`, `usage`).
 - A German sentence followed by its English meaning is stored as two items: `example: { de: de('...'), en: en('...') }`.
 
+### Colour key (renderers)
+
+Content files never set colours. Renderers apply the course colour key from `src/components/ui/ColourKey.tsx`: German blue, English green, Example violet, pronoun pink, verb orange-red, question word amber. A new renderer should use `ColumnHeads` for German / English / Example tables, `KeyLegend` when it colours words inside sentences, and `MarkedSentence` to mark pronouns and verbs.
+
+### Teacher note (optional)
+
+A lesson may set `teacherNote` (`TeacherNoteSchema`): a title, the PPT `sourceSlide`, an intro, `areas` (label plus items) and `notes`. The review slides then show a "Teacher's note and reference" button. Publisher names are not allowed in it either.
+
+### Test mode (renderers)
+
+Vocabulary-style renderers use `useTestMode` and `TestBar` from `src/features/slides/TestMode.tsx`, and `TriRow` from `VocabRowView.tsx`, so the teacher can hide English or German on any of them.
+
 ### Provenance
 
 | Field                   | Use                                                                                                              |

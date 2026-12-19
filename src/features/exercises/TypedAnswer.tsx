@@ -114,7 +114,7 @@ export function TypedAnswer({
                 setResult(null);
                 input.current?.focus();
               }}
-              className="min-h-10 rounded-lg border border-line-strong bg-surface-2 px-3 font-bold hover:border-primary"
+              className="min-h-10 rounded-lg border-2 border-de bg-de-soft px-3 font-bold text-de hover:bg-surface"
             >
               {t}
             </button>

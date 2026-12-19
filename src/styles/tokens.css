@@ -41,8 +41,10 @@
   --color-gender-die: #c0392b;
   --color-gender-das: #1e8449;
 
-  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Headings: Plus Jakarta Sans. Body: Lexend, designed for reading ease. Both cover ä ö ü ß.
+     The utility keeps the name font-serif so existing heading classes switch with it. */
+  --font-serif: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Lexend', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 /* ---- Light theme (ivory + navy + gold) ---- */
@@ -71,9 +73,19 @@
   --danger: var(--color-flame-700);
   --danger-soft: #ffe9e1;
   --focus: var(--color-royal-600);
-  --pronoun: var(--color-royal-600);
-  --question: var(--color-teal-700);
+  /* Colour key, used on every slide (always with a text label or flag, never colour alone) */
+  --lang-de: #0b4aa2;
+  --lang-de-soft: #e3edfb;
+  --lang-en: #1d6b2c;
+  --lang-en-soft: #e1f4e2;
+  --lang-ex: #6b2fa3;
+  --lang-ex-soft: #f1e6fb;
+  --pronoun: #a3195f;
+  --pronoun-soft: #fbe4ef;
+  --question: #8a4b00;
+  --question-soft: #fdecd3;
   --ending: var(--color-flame-700);
+  --ending-soft: #ffe6dc;
   --header-bg: rgb(251 248 240 / 0.86);
   --shadow: 0 1px 2px rgb(15 27 61 / 0.06), 0 8px 24px rgb(15 27 61 / 0.08);
 }
@@ -103,9 +115,18 @@
   --danger: var(--color-flame-300);
   --danger-soft: #3d1f2a;
   --focus: var(--color-gold-400);
-  --pronoun: #8fb4ff;
-  --question: var(--color-teal-300);
-  --ending: var(--color-gold-400);
+  --lang-de: #9cc0ff;
+  --lang-de-soft: #1a3a7a;
+  --lang-en: #8fe3a0;
+  --lang-en-soft: #173d24;
+  --lang-ex: #d8b8ff;
+  --lang-ex-soft: #33245e;
+  --pronoun: #ff9fcf;
+  --pronoun-soft: #4a1f45;
+  --question: #ffc46b;
+  --question-soft: #3f3020;
+  --ending: #ff9a78;
+  --ending-soft: #44222a;
   --header-bg: rgb(7 22 52 / 0.86);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px rgb(0 0 0 / 0.35);
 }
@@ -134,7 +155,16 @@
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-focus: var(--focus);
+  --color-de: var(--lang-de);
+  --color-de-soft: var(--lang-de-soft);
+  --color-en: var(--lang-en);
+  --color-en-soft: var(--lang-en-soft);
+  --color-ex: var(--lang-ex);
+  --color-ex-soft: var(--lang-ex-soft);
   --color-pronoun: var(--pronoun);
+  --color-pronoun-soft: var(--pronoun-soft);
   --color-question: var(--question);
+  --color-question-soft: var(--question-soft);
   --color-ending: var(--ending);
+  --color-ending-soft: var(--ending-soft);
 }

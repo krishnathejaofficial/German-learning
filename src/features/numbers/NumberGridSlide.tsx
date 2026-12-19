@@ -69,7 +69,7 @@ function Grid({
                 <Sparkles className="absolute right-1.5 top-1.5 h-3.5 w-3.5" aria-hidden="true" />
               )}
               <span className="font-serif text-3xl font-bold">{it.value}</span>
-              <span lang="de" className="text-sm font-bold">
+              <span lang="de" className="text-sm font-bold text-de">
                 {it.de.text}
               </span>
             </motion.button>
@@ -93,12 +93,12 @@ function Explore({ items }: { items: Item[] }) {
         {sel && (
           <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface p-4">
             <span className="font-serif text-4xl font-bold text-heading">{sel.value}</span>
-            <span lang="de" className="de-text">
+            <span lang="de" className="de-text text-de">
               {sel.de.text}
             </span>
             {sel.irregular && (
               <p className="basis-full rounded-xl bg-accent-soft p-3 text-on-accent-soft">
-                <RichText value={sel.irregular.note} />
+                <RichText value={sel.irregular.note} highlight />
               </p>
             )}
           </div>
@@ -174,7 +174,7 @@ function Quiz({ items, lessonId }: { items: Item[]; lessonId: string }) {
         Question {q + 1} of {ROUND} · Score {score}
       </p>
       <p className="text-lg font-bold">Which number is this?</p>
-      <p className="font-serif text-4xl font-bold text-heading" lang="de">
+      <p className="font-serif text-4xl font-extrabold text-de" lang="de">
         {target!.de.text}
       </p>
       <ul className="grid w-full max-w-md grid-cols-2 gap-3 sm:grid-cols-4">

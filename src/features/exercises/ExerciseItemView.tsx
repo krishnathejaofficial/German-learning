@@ -41,7 +41,7 @@ export function ExerciseItemView({
               {number}.
             </span>
           )}
-          {item.prompt && <RichText value={item.prompt} />}
+          {item.prompt && <RichText value={item.prompt} highlight />}
         </p>
       )}
       <Body item={item} report={report} number={number} />
@@ -71,7 +71,7 @@ function Body({
           explanation={item.explanation}
           before={
             before.trim() ? (
-              <span lang="de" className="font-bold">
+              <span lang="de" className="font-bold text-de">
                 {before.trim()}
               </span>
             ) : undefined
@@ -79,11 +79,11 @@ function Body({
           after={
             <>
               {after.trim() && (
-                <span lang="de" className="font-bold">
+                <span lang="de" className="font-bold text-de">
                   {after.trim()}
                 </span>
               )}
-              {item.cue && <span className="text-base text-muted">({item.cue})</span>}
+              {item.cue && <span className="text-base font-bold text-ending">({item.cue})</span>}
             </>
           }
           onResult={report}
@@ -100,7 +100,7 @@ function Body({
           explanation={item.explanation}
           inputWidth="w-full sm:w-96"
           before={
-            <span lang="de" className="w-full font-bold text-muted">
+            <span lang="de" className="w-full font-bold text-de">
               {item.tiles.join(' / ')}
             </span>
           }
@@ -128,7 +128,7 @@ function TrueFalse({
   return (
     <div className="flex flex-col gap-3">
       <p className="text-lg">
-        <RichText value={item.statement} />
+        <RichText value={item.statement} highlight />
       </p>
       <div className="flex gap-2">
         {[true, false].map((v) => (

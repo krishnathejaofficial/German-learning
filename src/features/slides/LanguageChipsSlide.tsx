@@ -2,12 +2,15 @@ import '@fontsource/noto-sans-devanagari/400.css';
 import '@fontsource/noto-sans-telugu/400.css';
 import '@fontsource/noto-sans-arabic/400.css';
 import { useState } from 'react';
-import { Check, RotateCcw } from 'lucide-react';
+import { Check, List, RotateCcw, SpellCheck } from 'lucide-react';
 import type { SlideOf, LangText } from '../../content/schema/index.ts';
 import type { SlideProps } from '../lesson-player/SlideRenderer.tsx';
 import { de } from '../../content/helpers.ts';
 import { SlideFrame } from './SlideFrame.tsx';
-import { VocabRowView } from './VocabRowView.tsx';
+import { TriRow, VOCAB_GRID, VocabRowView } from './VocabRowView.tsx';
+import { TestBar, useTestMode } from './TestMode.tsx';
+import { Segmented } from '../../components/ui/Tabs.tsx';
+import { ColumnHeads } from '../../components/ui/ColourKey.tsx';
 import { YourTurn } from './YourTurn.tsx';
 import { LangSpan } from '../../components/ui/LangSpan.tsx';
 
@@ -53,6 +56,11 @@ function Native({ l, className = '' }: { l: Lang; className?: string }) {
 
 export default function LanguageChipsSlide({ slide }: SlideProps<SlideOf<'language-chips'>>) {
   const [chosen, setChosen] = useState<string[]>([]);
+  const [mode, setMode] = useState<'list' | 'test'>('list');
+  const test = useTestMode([
+    ...slide.items.map((l) => l.id),
+    ...(slide.related ?? []).map((r) => r.id),
+  ]);
   const picked = chosen.map((id) => slide.items.find((l) => l.id === id)!);
   const sentence = languageSentence(
     slide.sentenceStart,
@@ -71,32 +79,55 @@ export default function LanguageChipsSlide({ slide }: SlideProps<SlideOf<'langua
   };
 
   return (
-    <SlideFrame slide={slide}>
-      <div className="hidden grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(0,1.2fr)] gap-3 px-4 text-xs font-bold uppercase tracking-wide text-muted md:grid">
-        <span>German</span>
-        <span>English</span>
-        <span>Example</span>
-      </div>
+    <SlideFrame
+      slide={slide}
+      actions={
+        <Segmented<'list' | 'test'>
+          label="Practice mode"
+          value={mode}
+          onChange={setMode}
+          options={[
+            { value: 'list', label: 'List', icon: List },
+            { value: 'test', label: 'Test', icon: SpellCheck },
+          ]}
+        />
+      }
+    >
+      {mode === 'test' && (
+        <TestBar test={test} total={slide.items.length + (slide.related?.length ?? 0)} />
+      )}
+      <ColumnHeads grid={VOCAB_GRID} />
       <ul className="grid gap-2" aria-label="Languages">
         {slide.items.map((l) => (
-          <li
+          <TriRow
             key={l.id}
-            className="grid gap-2 rounded-2xl border border-line bg-surface p-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(0,1.2fr)] md:items-center md:gap-3"
-          >
-            <p className="flex flex-wrap items-baseline gap-x-3">
-              <LangSpan item={l.de} className="de-text" />
-              <Native l={l} className="text-lg text-muted" />
-            </p>
-            <p className="text-lg md:pl-2" lang="en">
-              {l.en.text}
-            </p>
-            <p className="text-lg font-bold">
-              <LangSpan item={l.example} />
-            </p>
-          </li>
+            hide={mode === 'test' && test.isHidden(l.id) ? test.hide : undefined}
+            onReveal={() => test.reveal(l.id)}
+            de={
+              <p className="flex flex-wrap items-baseline gap-x-3">
+                <LangSpan item={l.de} className="de-text text-de" />
+                <Native l={l} className="text-lg text-fg" />
+              </p>
+            }
+            en={
+              <p className="text-lg font-bold text-en" lang="en">
+                {l.en.text}
+              </p>
+            }
+            ex={
+              <p className="text-lg font-bold text-ex">
+                <LangSpan item={l.example} />
+              </p>
+            }
+          />
         ))}
         {slide.related?.map((r) => (
-          <VocabRowView key={r.id} row={r} />
+          <VocabRowView
+            key={r.id}
+            row={r}
+            hide={mode === 'test' && test.isHidden(r.id) ? test.hide : undefined}
+            onReveal={() => test.reveal(r.id)}
+          />
         ))}
       </ul>
 

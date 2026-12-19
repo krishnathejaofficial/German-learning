@@ -3,6 +3,19 @@ import type { SlideProps } from '../lesson-player/SlideRenderer.tsx';
 import { SlideFrame } from '../slides/SlideFrame.tsx';
 import { LangSpan } from '../../components/ui/LangSpan.tsx';
 import { QuickCheck } from '../exercises/QuickCheck.tsx';
+import { KeyChip } from '../../components/ui/ColourKey.tsx';
+import {
+  MarkedSentence,
+  PRONOUN_WORDS,
+  QUESTION_WORDS,
+} from '../../components/ui/MarkedSentence.tsx';
+
+const firstColour = (w: string) => {
+  const k = w.toLowerCase();
+  if (PRONOUN_WORDS.some((p) => p.toLowerCase() === k)) return 'text-pronoun';
+  if (QUESTION_WORDS.includes(k)) return 'text-question';
+  return 'text-de';
+};
 
 /** Three slots per sentence: position 1, position 2 (always the verb) and the rest. */
 export default function WordOrderSlide({
@@ -13,30 +26,33 @@ export default function WordOrderSlide({
     <SlideFrame slide={slide}>
       <div className="overflow-hidden rounded-2xl border border-line">
         <table className="w-full border-collapse text-left">
-          <thead className="bg-royal-900 text-ivory-50">
+          <thead className="bg-surface">
             <tr>
-              <th scope="col" className="px-4 py-3 text-sm font-bold">
-                Position 1
+              <th scope="col" className="px-4 py-3">
+                <KeyChip kind="de" label="Position 1" />
               </th>
-              <th scope="col" className="px-4 py-3 text-sm font-bold">
-                Position 2 (verb)
+              <th scope="col" className="px-4 py-3">
+                <KeyChip kind="verb" label="Position 2: verb" />
               </th>
-              <th scope="col" className="px-4 py-3 text-sm font-bold">
-                Rest of sentence
+              <th scope="col" className="px-4 py-3">
+                <KeyChip kind="ex" label="Rest of sentence" />
               </th>
             </tr>
           </thead>
           <tbody>
             {slide.rows.map((r, i) => (
-              <tr key={i} className="border-t border-line bg-surface text-lg">
-                <td className="px-4 py-3 font-bold">
+              <tr key={i} className="border-t-2 border-surface text-lg">
+                <td className={`bg-de-soft px-4 py-3 font-extrabold ${firstColour(r.p1.text)}`}>
                   <LangSpan item={r.p1} />
                 </td>
-                <td className="bg-primary-soft px-4 py-3 font-bold text-on-primary-soft">
+                <td className="bg-ending-soft px-4 py-3 font-extrabold text-ending">
                   <LangSpan item={r.verb} />
                 </td>
-                <td className="px-4 py-3">
-                  <LangSpan item={r.rest} />
+                <td className="bg-ex-soft px-4 py-3 font-medium">
+                  <MarkedSentence
+                    text={r.rest.text}
+                    marks={[{ words: PRONOUN_WORDS, kind: 'pronoun' }]}
+                  />
                 </td>
               </tr>
             ))}

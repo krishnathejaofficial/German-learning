@@ -33,7 +33,7 @@ export function Callout({ callout }: { callout: CalloutT }) {
       </p>
       {callout.body.map((p, i) => (
         <p key={i} className="leading-relaxed">
-          <RichText value={p} />
+          <RichText value={p} highlight />
         </p>
       ))}
     </aside>

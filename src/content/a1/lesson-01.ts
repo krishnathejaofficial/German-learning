@@ -433,8 +433,8 @@ const formalDialogue: Lesson['slides'][number] = {
   title: 'Mini-dialogue 1 – Formal introduction',
   register: 'formal',
   speakers: [
-    { id: 'a', name: 'Anjali' },
-    { id: 'b', name: 'Herr Weber' },
+    { id: 'a', name: 'A' },
+    { id: 'b', name: 'B' },
   ],
   lines: [
     {
@@ -489,8 +489,8 @@ const informalDialogue: Lesson['slides'][number] = {
   title: 'Mini-dialogue 2 – Informal introduction',
   register: 'informal',
   speakers: [
-    { id: 'a', name: 'Ravi' },
-    { id: 'b', name: 'Meera' },
+    { id: 'a', name: 'A' },
+    { id: 'b', name: 'B' },
   ],
   lines: [
     {
@@ -1317,6 +1317,51 @@ const lesson: Lesson = {
   id: 'a1-l01',
   title: de('Guten Tag!'),
   subtitle: en('Hello! / Good day!'),
+  teacherNote: {
+    title: "Teacher's note and reference",
+    sourceSlide: 30,
+    authorNote:
+      'PPT slide 30. The publisher and book names are replaced by neutral words (rule 5); otherwise the text is unchanged.',
+    intro: rich(
+      'This is an original teaching guide aligned with the introductory themes of the A1 course book, ',
+      de('Kapitel 1: Guten Tag!'),
+    ),
+    areas: [
+      {
+        label: 'Main learning areas',
+        items: [
+          'greetings',
+          'introductions',
+          'names',
+          'spelling',
+          'countries',
+          'languages',
+          'numbers',
+        ],
+      },
+      {
+        label: 'Grammar focus',
+        items: [
+          'personal pronouns',
+          'present-tense conjugation',
+          'W-questions',
+          'yes/no questions',
+          'basic statement word order',
+          'formal and informal address',
+        ],
+      },
+    ],
+    notes: [
+      rich('Examples, model dialogues and exercises are newly written for classroom use.'),
+      rich(
+        'Use the official ',
+        de('Kursbuch'),
+        ', ',
+        de('Übungsbuch'),
+        ', chapter glossary and audio for the complete textbook activities and exact sequence.',
+      ),
+    ],
+  },
   sections: [
     { id: 'welcome', title: 'Welcome', icon: 'sparkles' },
     { id: 'vocabulary', title: 'Vocabulary', icon: 'book-open' },

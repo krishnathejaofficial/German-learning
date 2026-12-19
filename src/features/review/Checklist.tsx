@@ -45,7 +45,7 @@ export function Checklist({
                 {on && <Check className="h-5 w-5" />}
               </span>
               <span className="text-lg">
-                <RichText value={it.text} />
+                <RichText value={it.text} highlight />
               </span>
             </label>
             {extra?.(it.id, on)}

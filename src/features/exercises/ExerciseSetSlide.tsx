@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { KeyRound, RotateCcw, Trophy } from 'lucide-react';
+import { ClipboardList, KeyRound, RotateCcw, Trophy } from 'lucide-react';
 import type { ExerciseItem, LangText, SlideOf } from '../../content/schema/index.ts';
 import type { SlideProps } from '../lesson-player/SlideRenderer.tsx';
 import { SlideFrame } from '../slides/SlideFrame.tsx';
@@ -7,6 +7,32 @@ import { RichText } from '../../components/ui/RichText.tsx';
 import { LangSpan } from '../../components/ui/LangSpan.tsx';
 import { Button } from '../../components/ui/Button.tsx';
 import { ExerciseItemView } from './ExerciseItemView.tsx';
+
+/** Plain step-by-step instructions, built from the kinds of items in the set. */
+function howToSteps(items: ExerciseItem[]): string[] {
+  const kinds = new Set(items.map((i) => i.kind));
+  const steps: string[] = [];
+  if (kinds.has('fill-blank'))
+    steps.push(
+      'Read the sentence. The verb you need is in brackets.',
+      'Type the correct form in the box. Use the ä ö ü ß buttons if your keyboard has no umlauts.',
+    );
+  if (kinds.has('reorder-words'))
+    steps.push(
+      'Read the words. Tap the word tiles in the right order, or type the sentence.',
+      'Change a verb in its basic form so it matches the person (wohnen becomes wohnst).',
+    );
+  if (kinds.has('multiple-choice')) steps.push('Choose the answer you think is right.');
+  if (kinds.has('match-pairs'))
+    steps.push('Tap a word on the left, then its partner on the right.');
+  if (kinds.has('sort-categories')) steps.push('Tap a card, then tap the group it belongs to.');
+  steps.push(
+    'Press Check (or the Enter key) to see if you are right.',
+    'Stuck? Press Hint. After a wrong try you can press Show answer.',
+    'At the end, retry only the ones you missed.',
+  );
+  return steps;
+}
 
 /** The model answer of an item, for the answer key (null for match and sort items). */
 function answerOf(item: ExerciseItem): LangText | null {
@@ -75,16 +101,38 @@ export default function ExerciseSetSlide({ slide, lesson }: SlideProps<SlideOf<'
                   <span className="text-muted" aria-hidden="true">
                     {i + 1}.
                   </span>
-                  <LangSpan item={a} className="font-bold" />
+                  <LangSpan item={a} className="font-bold text-de" />
                 </li>
               ) : null;
             })}
           </ol>
         </section>
       )}
-      <p className="rounded-xl bg-surface-2 p-3 text-base">
-        <RichText value={slide.instructions} />
-      </p>
+      <section
+        aria-label="How to do this practice"
+        className="flex flex-col gap-3 rounded-2xl border-2 border-accent bg-surface p-4 sm:p-5"
+      >
+        <h3 className="flex items-center gap-2 text-lg font-bold">
+          <ClipboardList className="h-5 w-5 text-primary" aria-hidden="true" /> How to do this
+          practice
+        </h3>
+        <p className="text-base font-medium">
+          <RichText value={slide.instructions} highlight />
+        </p>
+        <ol className="grid gap-2 sm:grid-cols-2">
+          {howToSteps(slide.items).map((step, i) => (
+            <li key={i} className="flex gap-2 rounded-xl bg-surface-2 p-3">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-on-primary">
+                {i + 1}
+              </span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="text-sm text-muted">
+          For the teacher: press Show answer key (top right) to show every answer at once.
+        </p>
+      </section>
       <p className="text-sm font-bold text-muted" aria-live="polite">
         {answered} of {visible.length} answered · {correct} correct
       </p>

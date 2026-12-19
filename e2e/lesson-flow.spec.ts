@@ -2,7 +2,6 @@ import { expect, test } from '@playwright/test';
 
 test('pick A1, open Lesson 1, go through every slide, complete it, see Next lesson', async ({
   page,
-  isMobile,
 }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Choose your level' })).toBeVisible();
@@ -12,8 +11,8 @@ test('pick A1, open Lesson 1, go through every slide, complete it, see Next less
     .click();
   await expect(page).toHaveURL(/\/level\/a1$/);
 
-  // The 12 lessons: sidebar on desktop, drawer on mobile.
-  if (isMobile) await page.getByRole('button', { name: 'Open lessons' }).click();
+  // The 12 lessons live in the drawer opened by the three-line menu button.
+  await page.getByRole('button', { name: 'Open the lessons menu' }).click();
   const list = page.getByRole('list', { name: 'A1 lessons' }).last();
   await expect(list.getByTestId('lesson-row')).toHaveCount(12);
   await expect(list.getByTestId('lesson-row').nth(1)).toHaveAttribute('data-state', 'coming-soon');

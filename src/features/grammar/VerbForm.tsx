@@ -33,19 +33,19 @@ export function VerbForm({
           stemChange && split
             ? 'rounded bg-accent-soft px-0.5 text-on-accent-soft'
             : split
-              ? 'text-heading'
-              : ''
+              ? 'text-fg'
+              : 'text-ending'
         }
       >
         {markSharpS(stem)}
       </span>
       {ending &&
         (split ? (
-          <span className="ml-px rounded bg-primary-soft px-0.5 text-on-primary-soft">
+          <span className="ml-px rounded bg-surface px-1 text-ending ring-1 ring-ending">
             {ending}
           </span>
         ) : (
-          ending
+          <span className="text-ending">{ending}</span>
         ))}
     </span>
   );

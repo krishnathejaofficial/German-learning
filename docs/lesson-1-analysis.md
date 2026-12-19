@@ -17,39 +17,39 @@ npm run validate:content -- --report
 
 ## 1. Slide map and build status
 
-Every learner-facing PPT slide (1 to 29) is now built. Slide 30 is the publisher's teacher note and is not shown.
+Every learner-facing PPT slide (1 to 29) is now built. Slide 30 (the teacher note) is shown behind the "Teacher's note and reference" button on the review slides, with the publisher names replaced by "the A1 course book" (client request, 2026-12-19). The dialogue speakers are labelled A and B, as in the PPT.
 
-| PPT   | Content                                          | Slide in the app                                 |
-| ----- | ------------------------------------------------ | ------------------------------------------------ |
-| 1     | Title, focus areas                               | `cover`                                          |
-| 2     | 7 learning outcomes                              | `outcomes`                                       |
-| 3     | Greetings (8 rows)                               | `greetings` (vocab-set)                          |
-| 4     | Farewells and polite words (9)                   | `farewells` (vocab-set)                          |
-| 5     | Introducing yourself (8)                         | `introducing` (phrase-pairs)                     |
-| 6     | Countries (10)                                   | `countries` (country-explorer)                   |
-| 7     | Languages (8 + 2)                                | `languages` (language-chips)                     |
-| 8     | Classroom expressions (9)                        | `classroom` (vocab-set + scenario check)         |
-| 9     | Grammar 1, personal pronouns                     | `pronouns` (pronoun-explorer)                    |
-| 10    | Grammar 2, heißen                                | `heissen` (conjugation)                          |
-| 11    | Grammar 3, sein                                  | `sein` (conjugation)                             |
-| 12    | Grammar 4, kommen                                | `kommen` (conjugation)                           |
-| 13    | Grammar 5, sprechen                              | `sprechen` (conjugation, stem change marked)     |
-| 14    | Grammar 6, regular verb endings                  | `regular-verbs` (rule + verb machine)            |
-| 15    | Grammar 7, W-questions                           | `question-words`                                 |
-| 16    | Grammar 8, yes/no questions                      | `yes-no` (yes-no-transformer)                    |
-| 17    | Grammar 9, word order                            | `word-order` (word-order-visualizer)             |
-| 18    | Grammar 10, formal and informal                  | `formal-informal`                                |
-| 19    | Numbers 0 to 20                                  | `numbers` (number-grid)                          |
-| 20    | Alphabet and spelling                            | `alphabet` + `spelling`                          |
-| 21    | Mini-dialogue 1, formal                          | `dialogue-formal` (dialogue)                     |
-| 22    | Mini-dialogue 2, informal                        | `dialogue-informal` (dialogue)                   |
-| 23-24 | Practice 1 (8 items) and its answer key          | `practice-1` (typed answers + "Show answer key") |
-| 25    | Practice 2, make questions (6 items) and answers | `practice-2` (word tiles + "Show answer key")    |
-| 26    | Role-play 1, introduce yourself                  | `roleplay-1` (step guide, formal Sie variant)    |
-| 27    | Role-play 2, first day in a German class         | `roleplay-2` (step guide)                        |
-| 28    | Practice tips (7)                                | `study-tips` (checklist, ticks saved)            |
-| 29    | Quick self-check (8)                             | `self-check` (checklist + "Practise this again") |
-| 30    | Teacher's note (publisher)                       | **not shown to learners** (brief requirement)    |
+| PPT   | Content                                          | Slide in the app                                   |
+| ----- | ------------------------------------------------ | -------------------------------------------------- |
+| 1     | Title, focus areas                               | `cover`                                            |
+| 2     | 7 learning outcomes                              | `outcomes`                                         |
+| 3     | Greetings (8 rows)                               | `greetings` (vocab-set)                            |
+| 4     | Farewells and polite words (9)                   | `farewells` (vocab-set)                            |
+| 5     | Introducing yourself (8)                         | `introducing` (phrase-pairs)                       |
+| 6     | Countries (10)                                   | `countries` (country-explorer)                     |
+| 7     | Languages (8 + 2)                                | `languages` (language-chips)                       |
+| 8     | Classroom expressions (9)                        | `classroom` (vocab-set + scenario check)           |
+| 9     | Grammar 1, personal pronouns                     | `pronouns` (pronoun-explorer)                      |
+| 10    | Grammar 2, heißen                                | `heissen` (conjugation)                            |
+| 11    | Grammar 3, sein                                  | `sein` (conjugation)                               |
+| 12    | Grammar 4, kommen                                | `kommen` (conjugation)                             |
+| 13    | Grammar 5, sprechen                              | `sprechen` (conjugation, stem change marked)       |
+| 14    | Grammar 6, regular verb endings                  | `regular-verbs` (rule + verb machine)              |
+| 15    | Grammar 7, W-questions                           | `question-words`                                   |
+| 16    | Grammar 8, yes/no questions                      | `yes-no` (yes-no-transformer)                      |
+| 17    | Grammar 9, word order                            | `word-order` (word-order-visualizer)               |
+| 18    | Grammar 10, formal and informal                  | `formal-informal`                                  |
+| 19    | Numbers 0 to 20                                  | `numbers` (number-grid)                            |
+| 20    | Alphabet and spelling                            | `alphabet` + `spelling`                            |
+| 21    | Mini-dialogue 1, formal                          | `dialogue-formal` (dialogue)                       |
+| 22    | Mini-dialogue 2, informal                        | `dialogue-informal` (dialogue)                     |
+| 23-24 | Practice 1 (8 items) and its answer key          | `practice-1` (typed answers + "Show answer key")   |
+| 25    | Practice 2, make questions (6 items) and answers | `practice-2` (word tiles + "Show answer key")      |
+| 26    | Role-play 1, introduce yourself                  | `roleplay-1` (step guide, formal Sie variant)      |
+| 27    | Role-play 2, first day in a German class         | `roleplay-2` (step guide)                          |
+| 28    | Practice tips (7)                                | `study-tips` (checklist, ticks saved)              |
+| 29    | Quick self-check (8)                             | `self-check` (checklist + "Practise this again")   |
+| 30    | Teacher's note (publisher)                       | `teacherNote` field, opened from the review slides |
 
 The lesson has 30 slides, including the closing `lesson-complete` slide. The order follows the PPT, except that Numbers and Alphabet (PPT 19-20) keep their own section between Grammar and Dialogues, as in the PPT.
 

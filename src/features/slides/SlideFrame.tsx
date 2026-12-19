@@ -19,7 +19,7 @@ export function SlideFrame({
       {(slide.title || actions) && (
         <header className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            {slide.title && <h2 className="text-2xl font-semibold sm:text-3xl">{slide.title}</h2>}
+            {slide.title && <h2 className="text-2xl font-bold sm:text-3xl">{slide.title}</h2>}
             {slide.titleDe && (
               <p className="de-text mt-1">
                 <LangSpan item={slide.titleDe} />
@@ -32,7 +32,7 @@ export function SlideFrame({
       {slide.title && <div className="gold-rule" aria-hidden="true" />}
       {slide.intro && (
         <p className="text-lg text-muted">
-          <RichText value={slide.intro} />
+          <RichText value={slide.intro} highlight />
         </p>
       )}
       {children}

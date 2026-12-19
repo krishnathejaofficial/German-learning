@@ -12,6 +12,8 @@ import { checkAnswer } from '../../utils/answer.ts';
 import { useProgress } from '../../store/progress.ts';
 import { QuickCheck } from '../exercises/QuickCheck.tsx';
 import { VerbForm } from './VerbForm.tsx';
+import { KeyChip } from '../../components/ui/ColourKey.tsx';
+import { MarkedSentence, alternatives } from '../../components/ui/MarkedSentence.tsx';
 
 type Mode = 'table' | 'recall';
 
@@ -37,8 +39,8 @@ export default function ConjugationSlide({ slide, lesson }: SlideProps<SlideOf<'
     >
       <div className="flex flex-wrap items-center gap-3">
         <p className="text-lg">
-          <LangSpan item={slide.verb} className="font-serif text-3xl font-bold text-heading" />{' '}
-          <span className="text-muted">
+          <LangSpan item={slide.verb} className="font-serif text-3xl font-extrabold text-ending" />{' '}
+          <span className="font-medium text-en">
             (<LangSpan item={slide.meaning} />)
           </span>
         </p>
@@ -62,26 +64,30 @@ export default function ConjugationSlide({ slide, lesson }: SlideProps<SlideOf<'
           </label>
           <div className="overflow-hidden rounded-2xl border border-line">
             <table className="w-full border-collapse text-left">
-              <thead className="bg-royal-900 text-ivory-50">
+              <thead className="bg-surface">
                 <tr>
-                  <th scope="col" className="px-4 py-3 text-sm font-bold">
-                    Pronoun
+                  <th scope="col" className="px-4 py-3">
+                    <KeyChip kind="pronoun" />
                   </th>
-                  <th scope="col" className="px-4 py-3 text-sm font-bold" lang="de">
-                    {slide.verb.text}
+                  <th scope="col" className="px-4 py-3" lang="de">
+                    <KeyChip kind="verb" label={`Verb: ${slide.verb.text}`} />
                   </th>
-                  <th scope="col" className="px-4 py-3 text-sm font-bold">
-                    Example
+                  <th scope="col" className="px-4 py-3">
+                    <KeyChip kind="ex" />
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {slide.rows.map((r, i) => (
-                  <tr key={i} className="border-t border-line bg-surface even:bg-surface-2">
-                    <th scope="row" className="px-4 py-3 font-bold" lang="de">
+                  <tr key={i} className="border-t-2 border-surface">
+                    <th
+                      scope="row"
+                      className="bg-pronoun-soft px-4 py-3 text-lg font-bold text-pronoun"
+                      lang="de"
+                    >
                       {r.pronoun.text}
                     </th>
-                    <td className="px-4 py-3 text-xl">
+                    <td className="bg-ending-soft px-4 py-3 text-xl">
                       <VerbForm
                         stem={r.stem}
                         ending={r.ending}
@@ -94,10 +100,16 @@ export default function ConjugationSlide({ slide, lesson }: SlideProps<SlideOf<'
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-3">
-                      <LangSpan item={r.example} />
+                    <td className="bg-ex-soft px-4 py-3 text-lg">
+                      <MarkedSentence
+                        text={r.example.text}
+                        marks={[
+                          { words: alternatives(r.pronoun.text), kind: 'pronoun' },
+                          { words: [r.form.text], kind: 'verb' },
+                        ]}
+                      />
                       {r.exampleEn && (
-                        <span className="block text-sm text-muted">
+                        <span className="block text-sm text-en">
                           <LangSpan item={r.exampleEn} />
                         </span>
                       )}
@@ -114,7 +126,7 @@ export default function ConjugationSlide({ slide, lesson }: SlideProps<SlideOf<'
 
       {slide.pattern && (
         <p className="rounded-xl bg-surface-2 p-4">
-          <RichText value={slide.pattern} />
+          <RichText value={slide.pattern} highlight />
         </p>
       )}
       <QuickCheck items={slide.check} lessonId={lesson.id} />
@@ -141,7 +153,7 @@ function Recall({ slide, lessonId }: { slide: SlideOf<'conjugation'>; lessonId: 
           const v = verdicts[i]!;
           return (
             <li key={`${round}-${i}`} className="flex items-center gap-2">
-              <span lang="de" className="w-28 shrink-0 font-bold">
+              <span lang="de" className="w-28 shrink-0 font-bold text-pronoun">
                 {r.pronoun.text}
               </span>
               <input

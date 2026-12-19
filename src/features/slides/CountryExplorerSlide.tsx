@@ -1,13 +1,19 @@
 import { useState } from 'react';
-import { Check } from 'lucide-react';
+import { Check, List, SpellCheck } from 'lucide-react';
 import type { SlideOf, LangText } from '../../content/schema/index.ts';
 import type { SlideProps } from '../lesson-player/SlideRenderer.tsx';
 import { de } from '../../content/helpers.ts';
 import { SlideFrame } from './SlideFrame.tsx';
 import { YourTurn } from './YourTurn.tsx';
+import { TriRow } from './VocabRowView.tsx';
+import { TestBar, useTestMode } from './TestMode.tsx';
+import { Segmented } from '../../components/ui/Tabs.tsx';
 import { Flag } from '../../components/ui/Flag.tsx';
 import { RichText } from '../../components/ui/RichText.tsx';
 import { LangSpan } from '../../components/ui/LangSpan.tsx';
+import { ColumnHeads } from '../../components/ui/ColourKey.tsx';
+
+const GRID = 'md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.8fr)_minmax(0,1.4fr)]';
 
 type Country = SlideOf<'country-explorer'>['items'][number];
 
@@ -19,30 +25,49 @@ export function originSentence(c: Country): LangText {
 
 export default function CountryExplorerSlide({ slide }: SlideProps<SlideOf<'country-explorer'>>) {
   const [selected, setSelected] = useState<Country | null>(null);
+  const [mode, setMode] = useState<'list' | 'test'>('list');
+  const test = useTestMode(slide.items.map((c) => c.id));
   return (
-    <SlideFrame slide={slide}>
-      <div className="hidden grid-cols-[minmax(0,1.1fr)_minmax(0,0.8fr)_minmax(0,1.4fr)] gap-3 px-4 text-xs font-bold uppercase tracking-wide text-muted md:grid">
-        <span>German</span>
-        <span>English</span>
-        <span>Example</span>
-      </div>
+    <SlideFrame
+      slide={slide}
+      actions={
+        <Segmented<'list' | 'test'>
+          label="Practice mode"
+          value={mode}
+          onChange={setMode}
+          options={[
+            { value: 'list', label: 'List', icon: List },
+            { value: 'test', label: 'Test', icon: SpellCheck },
+          ]}
+        />
+      }
+    >
+      {mode === 'test' && <TestBar test={test} total={slide.items.length} />}
+      <ColumnHeads grid={GRID} />
       <ul className="grid gap-2" aria-label="Countries">
         {slide.items.map((c) => (
-          <li
+          <TriRow
             key={c.id}
-            className="grid gap-2 rounded-2xl border border-line bg-surface p-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.8fr)_minmax(0,1.4fr)] md:items-center md:gap-3"
-          >
-            <p className="flex items-center gap-3">
-              <Flag code={c.flag} className="h-7 shrink-0" />
-              <LangSpan item={c.de} className="de-text" />
-            </p>
-            <p className="text-lg" lang="en">
-              {c.en.text}
-            </p>
-            <p className="text-lg font-bold">
-              <LangSpan item={c.example} />
-            </p>
-          </li>
+            grid={GRID}
+            hide={mode === 'test' && test.isHidden(c.id) ? test.hide : undefined}
+            onReveal={() => test.reveal(c.id)}
+            de={
+              <p className="flex items-center gap-3">
+                <Flag code={c.flag} className="h-7 shrink-0" />
+                <LangSpan item={c.de} className="de-text text-de" />
+              </p>
+            }
+            en={
+              <p className="text-lg font-bold text-en" lang="en">
+                {c.en.text}
+              </p>
+            }
+            ex={
+              <p className="text-lg font-bold text-ex">
+                <LangSpan item={c.example} />
+              </p>
+            }
+          />
         ))}
       </ul>
 

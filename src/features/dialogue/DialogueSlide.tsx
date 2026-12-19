@@ -4,6 +4,7 @@ import type { SlideOf } from '../../content/schema/index.ts';
 import type { SlideProps } from '../lesson-player/SlideRenderer.tsx';
 import { SlideFrame } from '../slides/SlideFrame.tsx';
 import { VocabRowView } from '../slides/VocabRowView.tsx';
+import { KeyChip } from '../../components/ui/ColourKey.tsx';
 import { LangSpan } from '../../components/ui/LangSpan.tsx';
 import { Segmented } from '../../components/ui/Tabs.tsx';
 import { Badge } from '../../components/ui/Badge.tsx';
@@ -56,6 +57,16 @@ export default function DialogueSlide({ slide }: SlideProps<SlideOf<'dialogue'>>
         )}
       </div>
 
+      <p className="flex flex-wrap items-center gap-2">
+        <span className="text-sm text-muted">Colour key:</span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-de bg-de-soft px-2.5 py-0.5 text-sm font-bold text-de">
+          Speaker A
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ending bg-ending-soft px-2.5 py-0.5 text-sm font-bold text-ending">
+          Speaker B
+        </span>
+        {showEn && <KeyChip kind="en" />}
+      </p>
       <ol className="flex flex-col gap-3" aria-label="Dialogue">
         {slide.lines.map((line, i) => {
           const right = speakerIndex.get(line.speaker) === 1;
@@ -65,8 +76,8 @@ export default function DialogueSlide({ slide }: SlideProps<SlideOf<'dialogue'>>
             <li key={i} className={`flex items-end gap-2 ${right ? 'flex-row-reverse' : ''}`}>
               <span
                 aria-hidden="true"
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-bold ${
-                  right ? 'bg-primary text-on-primary' : 'bg-royal-900 text-gold-400'
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg font-extrabold text-surface ${
+                  right ? 'bg-ending' : 'bg-de'
                 }`}
               >
                 {name.charAt(0)}
@@ -74,11 +85,13 @@ export default function DialogueSlide({ slide }: SlideProps<SlideOf<'dialogue'>>
               <div
                 className={`max-w-[85%] rounded-2xl px-4 py-3 shadow-sm sm:max-w-[70%] ${
                   right
-                    ? 'rounded-br-sm bg-primary-soft text-on-primary-soft'
-                    : 'rounded-bl-sm border border-line bg-surface'
+                    ? 'rounded-br-sm border-2 border-ending bg-ending-soft'
+                    : 'rounded-bl-sm border-2 border-de bg-de-soft'
                 }`}
               >
-                <p className="text-xs font-bold uppercase tracking-wide opacity-80">{name}</p>
+                <p className={`text-sm font-extrabold ${right ? 'text-ending' : 'text-de'}`}>
+                  Speaker {name}
+                </p>
                 {hidden ? (
                   <div className="flex flex-wrap items-center gap-2 py-1">
                     <span className="italic text-muted">Your line</span>
@@ -92,11 +105,11 @@ export default function DialogueSlide({ slide }: SlideProps<SlideOf<'dialogue'>>
                   </div>
                 ) : (
                   <>
-                    <p className="text-lg font-bold">
+                    <p className="text-xl font-bold text-fg">
                       <LangSpan item={line.de} />
                     </p>
                     {showEn && line.en && (
-                      <p className="text-sm opacity-90">
+                      <p className="text-sm font-medium text-en">
                         <LangSpan item={line.en} />
                       </p>
                     )}
@@ -120,8 +133,8 @@ export default function DialogueSlide({ slide }: SlideProps<SlideOf<'dialogue'>>
       )}
 
       {slide.summaryEn && (
-        <p className="rounded-xl bg-surface-2 p-4 text-muted">
-          <span className="font-bold text-fg">In English: </span>
+        <p className="rounded-xl border-l-4 border-en bg-en-soft p-4 text-fg">
+          <span className="font-bold text-en">In English: </span>
           <LangSpan item={slide.summaryEn} />
         </p>
       )}

@@ -19,10 +19,10 @@ export default function SpellingToolSlide({ slide, lesson }: SlideProps<SlideOf<
   return (
     <SlideFrame slide={slide}>
       <div className="rounded-2xl border border-line bg-surface p-4">
-        <p className="de-text">
+        <p className="de-text text-de">
           <LangSpan item={slide.question.de} />
         </p>
-        <p className="text-muted" lang="en">
+        <p className="font-medium text-en" lang="en">
           {slide.question.en.text}
         </p>
       </div>
@@ -54,11 +54,13 @@ export default function SpellingToolSlide({ slide, lesson }: SlideProps<SlideOf<
               <li
                 key={i}
                 className={`flex min-w-14 flex-col items-center rounded-xl border-2 px-2 py-2 ${
-                  c.letter ? 'border-line bg-surface-2' : 'border-dashed border-line text-muted'
+                  c.letter ? 'border-de bg-surface' : 'border-dashed border-line text-muted'
                 }`}
               >
-                <span className="font-serif text-2xl font-bold">{c.char.toUpperCase()}</span>
-                <span className="text-sm font-bold">{c.letter ? c.letter.name : '?'}</span>
+                <span className="font-serif text-2xl font-extrabold text-de">
+                  {c.char.toUpperCase()}
+                </span>
+                <span className="text-sm font-bold text-ex">{c.letter ? c.letter.name : '?'}</span>
               </li>
             );
           })}

@@ -7,6 +7,14 @@ import { levelFraction } from '../../features/course/lessonState.ts';
 import { ProgressRing } from '../../components/ui/ProgressRing.tsx';
 import { Ornament, SwirlBackground } from '../../components/ui/Ornament.tsx';
 
+/** Each level card gets its own colour from the course palette (with its code as the label). */
+const LEVEL_TONE = [
+  { border: 'border-t-de', text: 'text-de' },
+  { border: 'border-t-en', text: 'text-en' },
+  { border: 'border-t-ex', text: 'text-ex' },
+  { border: 'border-t-ending', text: 'text-ending' },
+];
+
 export default function HomePage() {
   const progress = useProgress();
   const last = progress.lastLesson ? getLessonMeta(progress.lastLesson.lessonId) : undefined;
@@ -20,7 +28,7 @@ export default function HomePage() {
           transition={{ duration: 0.4 }}
           className="text-center"
         >
-          <h1 className="text-4xl font-semibold sm:text-5xl">Choose your level</h1>
+          <h1 className="text-4xl font-extrabold sm:text-6xl">Choose your level</h1>
           <p className="mx-auto mt-3 max-w-xl text-lg text-muted">
             Twelve lessons per level, one concept at a time.
           </p>
@@ -58,6 +66,7 @@ export default function HomePage() {
 
         <ul className="mt-10 grid gap-4 sm:grid-cols-2" aria-label="Levels">
           {levels.map((level, i) => {
+            const tone = LEVEL_TONE[i % LEVEL_TONE.length]!;
             const ready = level.lessons.filter((l) => l.status === 'available').length;
             return (
               <motion.li
@@ -68,11 +77,11 @@ export default function HomePage() {
               >
                 <Link
                   to={`/level/${level.id}`}
-                  className="group relative flex h-full flex-col gap-3 overflow-hidden rounded-2xl border border-line bg-surface p-6 shadow-[var(--shadow)] transition hover:-translate-y-1 hover:border-accent"
+                  className={`group relative flex h-full flex-col gap-3 overflow-hidden rounded-2xl border border-line border-t-8 bg-surface p-6 shadow-[var(--shadow)] transition hover:-translate-y-1 hover:border-accent ${tone.border}`}
                 >
                   <span className="flex items-start justify-between gap-4">
                     <span>
-                      <span className="font-serif text-4xl font-bold text-heading">
+                      <span className={`font-serif text-5xl font-extrabold ${tone.text}`}>
                         {level.code}
                       </span>
                       <span className="mt-1 block text-lg font-bold">{level.name}</span>

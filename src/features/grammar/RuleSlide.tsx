@@ -21,7 +21,7 @@ export default function RuleSlide({ slide, lesson }: SlideProps<SlideOf<'rule'>>
         {slide.points.map((p, i) => (
           <li key={i} className="flex gap-3 rounded-xl border border-line bg-surface p-4 text-lg">
             <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-            <RichText value={p} />
+            <RichText value={p} highlight />
           </li>
         ))}
       </ul>
@@ -30,11 +30,11 @@ export default function RuleSlide({ slide, lesson }: SlideProps<SlideOf<'rule'>>
           {slide.examples.map((e, i) => (
             <li
               key={i}
-              className="rounded-full border border-line-strong bg-surface-2 px-4 py-2 font-bold"
+              className="rounded-full border border-de bg-de-soft px-4 py-2 font-bold text-de"
             >
               <LangSpan item={e.de} />
               {e.en && (
-                <span className="ml-2 font-normal text-muted">
+                <span className="ml-2 font-normal text-fg">
                   <LangSpan item={e.en} />
                 </span>
               )}
@@ -103,11 +103,11 @@ function VerbMachine({ machine }: { machine: Machine }) {
           exit={{ opacity: 0, y: -6 }}
           className="flex flex-wrap items-center gap-2 text-xl"
         >
-          <span lang="de" className="font-bold">
+          <span lang="de" className="font-bold text-de">
             {verb.infinitive.text}
           </span>
           <ArrowRight className="h-5 w-5 text-muted" aria-hidden="true" />
-          <span lang="de" className="font-bold text-heading">
+          <span lang="de" className="rounded bg-ending-soft px-1.5 font-extrabold text-ending">
             {stem}-
           </span>
           <span className="text-sm text-muted">remove -en, then add the ending</span>
@@ -138,7 +138,7 @@ function VerbMachine({ machine }: { machine: Machine }) {
               transition={{ delay: i * 0.06 }}
               className="flex min-h-12 items-center gap-3 rounded-xl bg-surface-2 px-3"
             >
-              <span lang="de" className="w-28 shrink-0 font-bold">
+              <span lang="de" className="w-28 shrink-0 font-bold text-pronoun">
                 {e.pronoun.text}
               </span>
               {test ? (

@@ -36,7 +36,7 @@ export function MultipleChoice({
       </p>
       {item.prompt && (
         <p className="mt-1 text-lg font-bold">
-          <RichText value={item.prompt} />
+          <RichText value={item.prompt} highlight />
         </p>
       )}
       <ul className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -69,7 +69,12 @@ export function MultipleChoice({
                   <CircleCheck className="h-5 w-5 shrink-0" aria-hidden="true" />
                 )}
                 {state === 'wrong' && <CircleX className="h-5 w-5 shrink-0" aria-hidden="true" />}
-                <span lang={o.text.lang}>{o.text.text}</span>
+                <span
+                  lang={o.text.lang}
+                  className={state !== 'idle' ? '' : o.text.lang === 'de' ? 'text-de' : 'text-en'}
+                >
+                  {o.text.text}
+                </span>
               </button>
             </li>
           );

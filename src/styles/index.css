@@ -3,12 +3,12 @@
 
 /* Fonts: each @fontsource weight file covers latin and latin-ext via unicode-range,
    so the umlauts and the Eszett render in both families. */
-@import '@fontsource/lato/400.css';
-@import '@fontsource/lato/700.css';
-@import '@fontsource/lato/400-italic.css';
-@import '@fontsource/playfair-display/500.css';
-@import '@fontsource/playfair-display/600.css';
-@import '@fontsource/playfair-display/700.css';
+@import '@fontsource/lexend/400.css';
+@import '@fontsource/lexend/500.css';
+@import '@fontsource/lexend/700.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/plus-jakarta-sans/800.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
@@ -34,9 +34,9 @@
   h3 {
     font-family: var(--font-serif);
     color: var(--heading);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
   }
-  /* Playfair defaults to old-style figures ("A1" reads like "Ai"): use lining numerals. */
+  /* Lining numerals keep level codes such as "A1" clear in every heading font. */
   h1,
   h2,
   h3,
@@ -151,4 +151,24 @@ html[data-reduce-motion='true'] *::after {
   to {
     transform: translate(6%, 4%) rotate(25deg) scale(1.08);
   }
+}
+
+/*
+ * Presentation stage (large screens): the slide sits in a 16:9 frame that fills the free
+ * space between the lesson header and the navigation bar, so a teacher can project it.
+ * The frame is sized from its container (container queries), never taller or wider than
+ * the space, and its content scrolls inside if a slide is long.
+ */
+@media (min-width: 64rem) {
+  .stage-wrap {
+    container-type: size;
+  }
+  .stage {
+    width: min(100cqw, calc(100cqh * 16 / 9));
+    height: min(100cqh, calc(100cqw * 9 / 16));
+  }
+}
+.player:fullscreen {
+  height: 100vh;
+  background: var(--bg);
 }

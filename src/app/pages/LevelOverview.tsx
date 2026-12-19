@@ -80,7 +80,7 @@ export default function LevelOverview() {
           <div className="mt-8 rounded-2xl border border-line bg-surface p-6">
             <p className="text-xl font-bold">The lessons for {level.code} are being prepared.</p>
             <p className="mt-1 text-muted">
-              Each lesson appears in the list as soon as it is ready.
+              Each lesson appears in the Lessons menu (top left) as soon as it is ready.
             </p>
           </div>
         )}

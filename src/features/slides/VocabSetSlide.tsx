@@ -1,21 +1,14 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import {
-  ChevronLeft,
-  ChevronRight,
-  Eye,
-  EyeOff,
-  Layers,
-  List,
-  Shuffle,
-  SpellCheck,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, Layers, List, Shuffle, SpellCheck } from 'lucide-react';
 import type { SlideOf, VocabRow } from '../../content/schema/index.ts';
 import type { SlideProps } from '../lesson-player/SlideRenderer.tsx';
 import { SlideFrame } from './SlideFrame.tsx';
-import { Tags, VocabRowView } from './VocabRowView.tsx';
+import { Tags, VOCAB_GRID, VocabRowView } from './VocabRowView.tsx';
+import { TestBar, useTestMode } from './TestMode.tsx';
+import { ColumnHeads, KeyChip } from '../../components/ui/ColourKey.tsx';
 import { Segmented } from '../../components/ui/Tabs.tsx';
-import { Button, IconButton } from '../../components/ui/Button.tsx';
+import { IconButton } from '../../components/ui/Button.tsx';
 import { MultipleChoice } from '../exercises/MultipleChoice.tsx';
 import { shuffle } from '../../utils/format.ts';
 
@@ -39,6 +32,7 @@ export default function VocabSetSlide({ slide, lesson }: SlideProps<SlideOf<'voc
         />
       }
     >
+      {mode === 'list' && <ColumnHeads grid={VOCAB_GRID} />}
       {mode === 'list' && (
         <ul className="grid gap-2">
           {slide.items.map((r) => (
@@ -82,17 +76,17 @@ function Flashcards({ items }: { items: VocabRow[] }) {
             exit={{ rotateY: 90, opacity: 0 }}
             transition={{ duration: 0.18 }}
             className={`flex min-h-56 w-full flex-col items-center justify-center gap-3 rounded-3xl border-2 p-8 text-center shadow-[var(--shadow)] ${
-              flipped
-                ? 'border-primary bg-primary-soft text-on-primary-soft'
-                : 'border-accent bg-surface'
+              flipped ? 'border-en bg-en-soft text-fg' : 'border-de bg-de-soft text-fg'
             }`}
           >
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-muted">
-              {flipped ? 'English' : 'Deutsch'}
-            </span>
+            <KeyChip kind={flipped ? 'en' : 'de'} />
             <span
               lang={flipped ? 'en' : 'de'}
-              className={flipped ? 'text-2xl font-bold' : 'font-serif text-4xl font-bold'}
+              className={
+                flipped
+                  ? 'text-3xl font-bold text-en'
+                  : 'font-serif text-4xl font-extrabold text-de'
+              }
             >
               {flipped ? card.en.text : card.de.text}
             </span>
@@ -127,36 +121,18 @@ function Flashcards({ items }: { items: VocabRow[] }) {
 }
 
 function TestMode({ items }: { items: VocabRow[] }) {
-  const [revealed, setRevealed] = useState<Set<string>>(new Set());
-  const all = useMemo(() => new Set(items.map((r) => r.id)), [items]);
-  const allShown = revealed.size === items.length;
+  const test = useTestMode(items.map((r) => r.id));
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface-2 p-3">
-        <p className="text-sm">
-          Say the meaning aloud, then check. <span className="font-bold">{revealed.size}</span> of{' '}
-          {items.length} revealed.
-        </p>
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => setRevealed(allShown ? new Set() : new Set(all))}
-        >
-          {allShown ? (
-            <EyeOff className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <Eye className="h-4 w-4" aria-hidden="true" />
-          )}
-          {allShown ? 'Hide all' : 'Reveal all'}
-        </Button>
-      </div>
+      <TestBar test={test} total={items.length} />
+      <ColumnHeads grid={VOCAB_GRID} />
       <ul className="grid gap-2">
         {items.map((r) => (
           <VocabRowView
             key={r.id}
             row={r}
-            hideEnglish={!revealed.has(r.id)}
-            onReveal={() => setRevealed((s) => new Set(s).add(r.id))}
+            hide={test.isHidden(r.id) ? test.hide : undefined}
+            onReveal={() => test.reveal(r.id)}
           />
         ))}
       </ul>

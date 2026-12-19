@@ -28,7 +28,7 @@ export default function RoleplaySlide({ slide }: SlideProps<SlideOf<'roleplay'>>
           {formal ? 'Formal (Sie)' : 'Informal (du)'}
         </Badge>
         <p className="text-lg">
-          <RichText value={slide.setup} />
+          <RichText value={slide.setup} highlight />
         </p>
       </div>
 
@@ -73,7 +73,7 @@ export default function RoleplaySlide({ slide }: SlideProps<SlideOf<'roleplay'>>
             <p className="text-xl font-bold">You have finished the role-play.</p>
             {slide.extension && (
               <p className="text-muted">
-                <RichText value={slide.extension} />
+                <RichText value={slide.extension} highlight />
               </p>
             )}
             <div className="flex flex-wrap justify-center gap-2">
@@ -94,16 +94,16 @@ export default function RoleplaySlide({ slide }: SlideProps<SlideOf<'roleplay'>>
           </div>
         ) : (
           current && (
-            <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5">
+            <div className="flex flex-col gap-4 rounded-2xl border border-line border-l-4 border-l-ex bg-surface p-5">
               <p className="text-sm font-bold uppercase tracking-wide text-muted">
                 Step {step + 1} of {slide.steps.length}
               </p>
-              <p className="text-xl font-bold">{current.instruction}</p>
+              <p className="text-xl font-bold text-en">{current.instruction}</p>
               <ul className="flex flex-wrap gap-2">
                 {prompts.map((p, i) => (
                   <li
                     key={i}
-                    className="rounded-2xl border border-line-strong bg-surface-2 px-4 py-2 text-lg font-bold"
+                    className="rounded-2xl border-2 border-de bg-de-soft px-4 py-2 text-lg font-bold text-de"
                   >
                     <LangSpan item={p} />
                   </li>

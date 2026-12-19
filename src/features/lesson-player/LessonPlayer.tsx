@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, CircleCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CircleCheck, Maximize, Minimize, PenTool } from 'lucide-react';
 import type { Lesson, LessonMeta } from '../../content/schema/index.ts';
 import { getLevel } from '../../content/registry.ts';
 import { useProgress } from '../../store/progress.ts';
@@ -9,6 +9,7 @@ import { Button } from '../../components/ui/Button.tsx';
 import { Icon } from '../../components/ui/Icon.tsx';
 import { SlideRenderer } from './SlideRenderer.tsx';
 import { useSwipe } from './useSwipe.ts';
+import { Whiteboard } from './Whiteboard.tsx';
 
 function isTypingTarget(el: EventTarget | null): boolean {
   if (!(el instanceof HTMLElement)) return false;
@@ -38,6 +39,20 @@ export function LessonPlayer({
   const completeLesson = useProgress((s) => s.completeLesson);
   const slide = lesson.slides[index]!;
   const isLast = index === total - 1;
+  const root = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const [board, setBoard] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
+
+  useEffect(() => {
+    const onChange = () => setFullscreen(document.fullscreenElement === root.current);
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
+  const toggleFullscreen = useCallback(() => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void root.current?.requestFullscreen?.();
+  }, []);
 
   useEffect(() => {
     openLesson(meta.levelId, lesson.id, total);
@@ -73,7 +88,10 @@ export function LessonPlayer({
       if (to < 0 || to >= total || to === index) return;
       setDirection(to > index ? 1 : -1);
       setIndex(to);
-      document.getElementById('lesson-top')?.scrollIntoView({ block: 'start' });
+      // Large screens scroll inside the 16:9 stage; small screens scroll the page.
+      scroller.current?.scrollTo({ top: 0 });
+      if (!window.matchMedia('(min-width: 64rem)').matches)
+        document.getElementById('lesson-top')?.scrollIntoView({ block: 'start' });
     },
     [index, total],
   );
@@ -133,19 +151,27 @@ export function LessonPlayer({
   }, [currentSectionIdx]);
 
   return (
-    <div className="flex min-h-[calc(100dvh-4rem)] flex-col">
-      <div id="lesson-top" className="scroll-mt-16 border-b border-line bg-bg/80 px-3 pt-4 sm:px-6">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted">
-          {level.code} · Lektion {meta.number}
-        </p>
-        <h1 className="mt-0.5 text-2xl font-semibold sm:text-3xl" lang="de">
-          {lesson.title.text}
-        </h1>
+    <div
+      ref={root}
+      className="player relative flex min-h-[calc(100dvh-4rem)] flex-col lg:h-[calc(100dvh-4rem)] lg:min-h-0"
+    >
+      <div
+        id="lesson-top"
+        className="scroll-mt-16 border-b border-line bg-bg/80 px-3 pt-4 sm:px-6 lg:flex lg:items-center lg:gap-6 lg:pt-2"
+      >
+        <div className="shrink-0">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted">
+            {level.code} · Lektion {meta.number}
+          </p>
+          <h1 className="mt-0.5 text-2xl font-bold sm:text-3xl lg:text-2xl" lang="de">
+            {lesson.title.text}
+          </h1>
+        </div>
         <div
           ref={stepper}
           role="tablist"
           aria-label="Lesson sections"
-          className="no-scrollbar -mx-1 mt-3 flex gap-1.5 overflow-x-auto px-1 pb-3"
+          className="no-scrollbar -mx-1 mt-3 flex min-w-0 gap-1.5 overflow-x-auto px-1 pb-3 lg:mt-0 lg:py-2"
           data-no-swipe
         >
           {sections.map((s, i) => {
@@ -183,29 +209,34 @@ export function LessonPlayer({
         id="slide-panel"
         role="tabpanel"
         aria-label={slide.title ?? lesson.title.text}
-        className="relative flex-1 overflow-x-hidden px-3 py-5 sm:px-6 sm:py-8"
+        className="stage-wrap relative flex-1 overflow-x-hidden px-3 py-5 sm:px-6 sm:py-8 lg:flex lg:min-h-0 lg:items-center lg:justify-center lg:py-3"
         {...swipe}
       >
-        <AnimatePresence mode="wait" initial={false} custom={direction}>
-          <motion.div
-            key={slide.id}
-            custom={direction}
-            variants={{
-              enter: (d: number) => ({ opacity: 0, x: d * 48 }),
-              center: { opacity: 1, x: 0 },
-              exit: (d: number) => ({ opacity: 0, x: d * -48 }),
-            }}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto w-full max-w-4xl"
-            data-testid="slide"
-            data-slide-id={slide.id}
-          >
-            <SlideRenderer slide={slide} lesson={lesson} onNext={next} goTo={goToSlide} />
-          </motion.div>
-        </AnimatePresence>
+        <div
+          ref={scroller}
+          className="stage lg:overflow-y-auto lg:rounded-3xl lg:border lg:border-line lg:bg-bg lg:px-8 lg:py-6 lg:shadow-[var(--shadow)]"
+        >
+          <AnimatePresence mode="wait" initial={false} custom={direction}>
+            <motion.div
+              key={slide.id}
+              custom={direction}
+              variants={{
+                enter: (d: number) => ({ opacity: 0, x: d * 48 }),
+                center: { opacity: 1, x: 0 },
+                exit: (d: number) => ({ opacity: 0, x: d * -48 }),
+              }}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="mx-auto w-full max-w-4xl lg:max-w-none"
+              data-testid="slide"
+              data-slide-id={slide.id}
+            >
+              <SlideRenderer slide={slide} lesson={lesson} onNext={next} goTo={goToSlide} />
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
 
       <p className="sr-only" aria-live="polite">
@@ -214,9 +245,9 @@ export function LessonPlayer({
 
       <nav
         aria-label="Slide navigation"
-        className="sticky bottom-0 z-30 border-t border-line bg-[var(--header-bg)] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md sm:px-6"
+        className="sticky bottom-0 z-30 border-t border-line bg-[var(--header-bg)] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md sm:px-6 lg:pb-3"
       >
-        <div className="mx-auto flex max-w-4xl items-center gap-3">
+        <div className="mx-auto flex max-w-4xl items-center gap-3 lg:max-w-none">
           <Button
             variant="secondary"
             onClick={back}
@@ -241,6 +272,28 @@ export function LessonPlayer({
               {index + 1} of {total}
             </span>
           </div>
+          <Button
+            variant="secondary"
+            onClick={() => setBoard(true)}
+            aria-label="Open the whiteboard"
+            data-testid="open-whiteboard"
+          >
+            <PenTool className="h-5 w-5" aria-hidden="true" />
+            <span className="hidden md:inline">Whiteboard</span>
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={toggleFullscreen}
+            aria-label={fullscreen ? 'Exit full screen' : 'Present full screen'}
+            className="hidden lg:inline-flex"
+          >
+            {fullscreen ? (
+              <Minimize className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Maximize className="h-5 w-5" aria-hidden="true" />
+            )}
+            <span className="hidden xl:inline">{fullscreen ? 'Exit full screen' : 'Present'}</span>
+          </Button>
           {isLast ? (
             <Button
               onClick={complete}
@@ -259,6 +312,7 @@ export function LessonPlayer({
           )}
         </div>
       </nav>
+      {board && <Whiteboard onClose={() => setBoard(false)} />}
     </div>
   );
 }

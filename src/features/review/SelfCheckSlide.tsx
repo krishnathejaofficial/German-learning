@@ -2,6 +2,7 @@ import { RotateCcw } from 'lucide-react';
 import type { SlideOf } from '../../content/schema/index.ts';
 import type { SlideProps } from '../lesson-player/SlideRenderer.tsx';
 import { SlideFrame } from '../slides/SlideFrame.tsx';
+import { TeacherNoteButton } from './TeacherNote.tsx';
 import { useProgress } from '../../store/progress.ts';
 import { Checklist } from './Checklist.tsx';
 
@@ -11,7 +12,7 @@ export default function SelfCheckSlide({ slide, lesson, goTo }: SlideProps<Slide
   const done = slide.statements.filter((t) => ticks?.[t.id]).length;
   const all = done === slide.statements.length;
   return (
-    <SlideFrame slide={slide}>
+    <SlideFrame slide={slide} actions={<TeacherNoteButton lesson={lesson} />}>
       <p
         className={`rounded-xl p-3 font-bold ${all ? 'bg-success-soft text-success' : 'bg-surface-2'}`}
         aria-live="polite"

@@ -1,7 +1,6 @@
 import { Link, NavLink, useMatch } from 'react-router';
-import { ListOrdered, Settings } from 'lucide-react';
+import { Menu, Settings } from 'lucide-react';
 import { Logo } from '../../components/ui/Logo.tsx';
-import { IconButton } from '../../components/ui/Button.tsx';
 import { ProgressRing } from '../../components/ui/ProgressRing.tsx';
 import { getLevel, levels } from '../../content/registry.ts';
 import { useProgress } from '../../store/progress.ts';
@@ -22,11 +21,17 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-[var(--header-bg)] backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[90rem] items-center gap-2 px-3 sm:px-5">
+      <div className="mx-auto flex h-16 max-w-[120rem] items-center gap-2 px-3 sm:px-5">
         {level && (
-          <IconButton label="Open lessons" className="lg:hidden" onClick={() => openDrawer(true)}>
-            <ListOrdered className="h-5 w-5" aria-hidden="true" />
-          </IconButton>
+          <button
+            type="button"
+            aria-label="Open the lessons menu"
+            onClick={() => openDrawer(true)}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-2.5 font-bold text-fg hover:border-primary sm:px-3"
+          >
+            <Menu className="h-6 w-6" aria-hidden="true" />
+            <span className="hidden sm:inline">Lessons</span>
+          </button>
         )}
         <Link to="/" aria-label="Avinya Astra German, home" className="mr-auto min-w-0 rounded-lg">
           <Logo />
